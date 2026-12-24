@@ -1,0 +1,91 @@
+{
+  "locations": [
+    {
+      "slug": "surat",
+      "city": "Surat",
+      "district": "Surat",
+      "areas": [
+        "Sachin GIDC",
+        "Pandesara GIDC",
+        "Udhna",
+        "Hazira",
+        "Kim",
+        "Palsana",
+        "Kadodara",
+        "Katargam",
+        "Bhestan"
+      ],
+      "industries": "textile processing, embroidery, diamond, engineering and the Hazira industrial belt",
+      "note": "Our yard is in Udhna, so units in Sachin, Pandesara and Hazira usually get a site visit the same day."
+    },
+    {
+      "slug": "bharuch",
+      "city": "Bharuch",
+      "district": "Bharuch",
+      "areas": [
+        "Bharuch GIDC",
+        "Dahej",
+        "Jhagadia GIDC",
+        "Vilayat",
+        "Palej"
+      ],
+      "industries": "chemicals, petrochemicals, ports and large project sites around Dahej",
+      "note": "We take up shutdown scrap and project leftovers from Dahej and Jhagadia, with our own lorries."
+    },
+    {
+      "slug": "ankleshwar",
+      "city": "Ankleshwar",
+      "district": "Bharuch",
+      "areas": [
+        "Ankleshwar GIDC",
+        "Panoli GIDC",
+        "Sajod",
+        "Kosamba"
+      ],
+      "industries": "chemicals, dyes, pharma and engineering",
+      "note": "SS vessels, HDPE drums and MS structures are the most common lots we lift from Ankleshwar and Panoli."
+    },
+    {
+      "slug": "vapi",
+      "city": "Vapi",
+      "district": "Valsad",
+      "areas": [
+        "Vapi GIDC",
+        "Sarigam GIDC",
+        "Umbergaon",
+        "Daman Road",
+        "Bhilad"
+      ],
+      "industries": "chemicals, paper mills, plastics and pharma",
+      "note": "We schedule regular lifting from Vapi and Sarigam so your yard does not pile up between visits."
+    },
+    {
+      "slug": "valsad",
+      "city": "Valsad",
+      "district": "Valsad",
+      "areas": [
+        "Valsad GIDC",
+        "Atul",
+        "Pardi",
+        "Dharampur Road",
+        "Gundlav"
+      ],
+      "industries": "chemicals, engineering and food processing",
+      "note": "One call covers Valsad, Atul and Pardi units on the same route."
+    },
+    {
+      "slug": "navsari",
+      "city": "Navsari",
+      "district": "Navsari",
+      "areas": [
+        "Navsari GIDC",
+        "Vijalpore",
+        "Bilimora",
+        "Gandevi",
+        "Chikhli"
+      ],
+      "industries": "textile, engineering, diamond and food processing",
+      "note": "Navsari and Bilimora are close to our Surat yard, which keeps transport cost low on smaller lots."
+    }
+  ]
+}

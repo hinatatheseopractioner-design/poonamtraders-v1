@@ -1,0 +1,51 @@
+# Poonam Traders website
+
+Industrial scrap buyer website for Poonam Traders, Udhna, Surat.
+Content is edited in **Pages CMS**. Every save rebuilds and redeploys the site through GitHub Actions.
+
+## How it works
+
+```
+content/            All text, rates, blog posts and settings (edited in Pages CMS)
+  settings.json     Phone, address, hours, GSTIN, domain, GA4 ID, Search Console code
+  rates.json        Scrap rate table
+  market.json       LME reference prices (filled automatically every morning)
+  home.json         Home page text and FAQs
+  materials.json    Material pages, grades, FAQs
+  locations.json    City pages
+  industries.json   Industries
+  about.json        Who we are, leadership, values, story
+  process.json      Promises and lifting steps
+  posts/*.md        Blog articles
+assets/             CSS, JS, logo, images
+assets/uploads/     Images uploaded from Pages CMS
+build/build.py      Turns content/ into the HTML site in _site/
+build/fetch_prices.py  Fetches LME prices for market.json
+.pages.yml          Pages CMS configuration
+.github/workflows/deploy.yml  Builds on every save and every morning at 09:00 IST
+```
+
+## One time setup
+
+1. **Upload this repo.** Unzip, then in GitHub use Add file > Upload files and drag in everything inside the folder, including the hidden `.github` folder and the `.pages.yml` and `.gitignore` files. Commit.
+2. **Switch Pages to Actions.** Settings > Pages > Build and deployment > Source: **GitHub Actions**.
+3. **Run the first build.** Actions tab > "Build and deploy site" > Run workflow. The site goes live in about a minute.
+4. **Connect Pages CMS.** Go to https://app.pagescms.org, sign in with GitHub, install the Pages CMS GitHub app on this repository, then open the project. Every section in `.pages.yml` shows up in the sidebar.
+5. **Live LME prices (optional).** Create a free key at https://metals-api.com, then in GitHub go to Settings > Secrets and variables > Actions > New repository secret, name `METALS_API_KEY`, paste the key. Prices refresh every morning, or when you click "Rebuild site and refresh LME prices" in Pages CMS.
+
+The old HTML files at the top of the repo from the first upload are no longer used once step 2 is done. You can delete them.
+
+## Daily use
+
+- Change rates: Pages CMS > Scrap rates > edit rows > Save. The site updates in about a minute.
+- New article: Pages CMS > Blog posts > Add entry > fill title, description, date, article > Save.
+- Change phone or address: Pages CMS > Business details and SEO.
+- Add Google Analytics or Search Console: paste the IDs in Business details and SEO > Save.
+
+## Build locally (optional)
+
+```
+pip install -r build/requirements.txt
+python build/build.py
+```
+Output goes to `_site/`.

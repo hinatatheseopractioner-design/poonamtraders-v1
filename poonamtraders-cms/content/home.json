@@ -1,0 +1,66 @@
+{
+  "badge": "Industrial scrap buyers · South Gujarat",
+  "h1_before": "We turn scrap into",
+  "h1_highlight": "raw material",
+  "h1_after": "for India",
+  "lead": "Industrial scrap buyers for factories and businesses across South Gujarat.",
+  "estates": [
+    "Sachin GIDC",
+    "Pandesara GIDC",
+    "Hazira",
+    "Udhna",
+    "Kim",
+    "Palsana",
+    "Bharuch GIDC",
+    "Dahej",
+    "Jhagadia",
+    "Ankleshwar GIDC",
+    "Panoli",
+    "Vapi GIDC",
+    "Sarigam",
+    "Umbergaon",
+    "Valsad GIDC",
+    "Atul",
+    "Navsari GIDC",
+    "Bilimora"
+  ],
+  "quote": "Your scrap isn't waste. It's raw material sitting in the wrong place.",
+  "quote_highlight": "raw material",
+  "quote_sub": "We move it back into production, with every kilo weighed, billed and accounted for.",
+  "sell_title": "Sell your scrap.",
+  "sell_title_2": "We handle the rest.",
+  "sell_text": "Share the material and location on WhatsApp. We quote by grade, send our lorry and team, weigh every vehicle and pay to your company account.",
+  "sell_points": [
+    "GST invoice and e-way bill on every lot",
+    "Weighbridge slip for every lorry",
+    "Payment by NEFT or RTGS",
+    "Our lorries, loading and gas cutting"
+  ],
+  "sell_image": "cardboard",
+  "faqs": [
+    {
+      "q": "Which areas do you cover?",
+      "a": "All of South Gujarat: Surat, Bharuch, Ankleshwar, Dahej, Vapi, Valsad, Navsari and the GIDC estates around them. For large lots we travel further."
+    },
+    {
+      "q": "Is there a minimum quantity?",
+      "a": "We work with companies, so we usually lift lots of 500 kg and above. For high value metals like copper and brass smaller lots are fine."
+    },
+    {
+      "q": "How is the rate decided?",
+      "a": "Rates follow the daily market for each material. We quote per kg by grade, or a single price for a full lot, after seeing photos or the site."
+    },
+    {
+      "q": "What documents do we get?",
+      "a": "A GST invoice, e-way bill for movement and a weighbridge slip for every lorry. Payment is made to your company account."
+    },
+    {
+      "q": "Can you lift scrap on a regular schedule?",
+      "a": "Yes. Many plants fix a weekly or monthly lifting day with us, so stores and accounts know what to expect."
+    },
+    {
+      "q": "Do you take part in scrap tenders and auctions?",
+      "a": "Yes. Send the tender or auction details and we will submit our bid."
+    }
+  ]
+}

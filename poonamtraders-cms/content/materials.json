@@ -1,0 +1,244 @@
+{
+  "materials": [
+    {
+      "slug": "ferrous-scrap",
+      "name": "Ferrous scrap",
+      "short": "Iron, MS and cast iron",
+      "image": "iron",
+      "keyword": "ferrous scrap buyer",
+      "lead": "Heavy and light iron scrap from factories, fabrication shops, warehouses and construction sites. We lift regular monthly arisings as well as one time clearances.",
+      "grades": [
+        {
+          "grade": "HMS 1 and HMS 2",
+          "sources": "Structural steel, plates, beams, old machinery frames"
+        },
+        {
+          "grade": "MS turnings and borings",
+          "sources": "Lathe and CNC chips from engineering units"
+        },
+        {
+          "grade": "CRC and sheet cuttings",
+          "sources": "Press shop offcuts, punching scrap, sheet trimmings"
+        },
+        {
+          "grade": "Cast iron",
+          "sources": "Pump and motor bodies, machine beds, castings"
+        },
+        {
+          "grade": "Light iron and drums",
+          "sources": "MS drums, racks, sheds, cooler and panel bodies"
+        },
+        {
+          "grade": "Old machinery",
+          "sources": "Looms, presses, motors and complete machines as a lot"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do you lift MS turnings that are oily?",
+          "a": "Yes. Oily turnings are rated lower than dry ones, so draining them before lifting gets you a better rate."
+        },
+        {
+          "q": "Can you cut heavy structures on site?",
+          "a": "Yes. Our team brings gas cutting sets for sheds, tanks and machine frames."
+        }
+      ]
+    },
+    {
+      "slug": "non-ferrous-scrap",
+      "name": "Non ferrous scrap",
+      "short": "Copper, brass, aluminium, SS",
+      "image": "copper",
+      "keyword": "copper brass aluminium scrap buyer",
+      "lead": "High value metals from electrical, engineering, textile and chemical units. Each grade is weighed and paid separately so mixed lots do not pull your rate down.",
+      "grades": [
+        {
+          "grade": "Copper",
+          "sources": "Cable, armature and motor winding, busbars, pipes"
+        },
+        {
+          "grade": "Brass",
+          "sources": "Valves, fittings, turnings, honey brass solids"
+        },
+        {
+          "grade": "Aluminium",
+          "sources": "Extrusion offcuts, sections, cable, cast parts, UBC"
+        },
+        {
+          "grade": "Stainless steel",
+          "sources": "SS 304 and 316 tanks, vessels, pipes, sheets"
+        },
+        {
+          "grade": "Lead",
+          "sources": "Sheets, pipes, cable sheathing, battery lead"
+        },
+        {
+          "grade": "Mixed non ferrous",
+          "sources": "Radiators, motors and assemblies, rated after sorting"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How do you grade SS 304 and SS 316?",
+          "a": "Each lot is checked and sorted by grade at the time of lifting, and the grade is written on the weighment slip."
+        },
+        {
+          "q": "Do you buy copper cable with insulation?",
+          "a": "Yes. It is rated on recovery, so tell us the cable type and core size when you share the lot."
+        }
+      ]
+    },
+    {
+      "slug": "paper-scrap",
+      "name": "Paper and corrugated waste",
+      "short": "OCC, kraft, cores, files",
+      "image": "cardboard",
+      "keyword": "corrugated box waste buyer",
+      "lead": "Corrugated boxes, kraft paper, paper cores and office records from warehouses, packaging units and offices. We place bins or bale collection on a schedule.",
+      "grades": [
+        {
+          "grade": "OCC (corrugated boxes)",
+          "sources": "Used cartons and box cuttings from inward stores"
+        },
+        {
+          "grade": "Kraft and core paper",
+          "sources": "Paper tubes, cones and kraft reels from textile and packing units"
+        },
+        {
+          "grade": "Duplex and grey board",
+          "sources": "Mono cartons, printing waste"
+        },
+        {
+          "grade": "Office records",
+          "sources": "Old files and printouts, with shredding on request"
+        },
+        {
+          "grade": "Corrugation plant waste",
+          "sources": "Trims, rejected boards and reels from box makers"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can you collect every week?",
+          "a": "Yes. For warehouses and packaging units we fix a weekly or monthly lifting day."
+        },
+        {
+          "q": "Is wet cardboard accepted?",
+          "a": "Yes, but moisture is deducted from weight. Keeping it under cover gets a better rate."
+        }
+      ]
+    },
+    {
+      "slug": "plastic-scrap",
+      "name": "Plastic scrap",
+      "short": "HDPE, PP, LDPE film, drums",
+      "image": "plastic",
+      "keyword": "industrial plastic scrap buyer",
+      "lead": "Packaging film, drums, crates and moulding rejects from chemical, textile and FMCG units. Clean, sorted plastic is rated by polymer.",
+      "grades": [
+        {
+          "grade": "HDPE drums and carboys",
+          "sources": "Empty chemical and oil containers, cleaned"
+        },
+        {
+          "grade": "LDPE and stretch film",
+          "sources": "Pallet wrap, liners and bags"
+        },
+        {
+          "grade": "PP bags and crates",
+          "sources": "Woven sacks, jumbo bags, crates, moulding lumps"
+        },
+        {
+          "grade": "PET",
+          "sources": "Bottles and strapping"
+        },
+        {
+          "grade": "Moulding and extrusion rejects",
+          "sources": "Lumps, purgings and rejected parts by polymer"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do you lift drums that held chemicals?",
+          "a": "Only after they are emptied and rinsed by the plant. Tell us what they held so we can plan handling."
+        },
+        {
+          "q": "Should we sort plastic by type?",
+          "a": "Sorted lots get a better rate. If sorting is not possible we can rate it as mixed."
+        }
+      ]
+    },
+    {
+      "slug": "e-waste-battery-scrap",
+      "name": "E-waste and batteries",
+      "short": "IT assets, panels, batteries",
+      "image": "ewaste",
+      "keyword": "e-waste and battery scrap buyer",
+      "lead": "Old computers, servers, UPS, electrical panels, cables and lead acid batteries from offices and plants. Data bearing items are handled as you instruct.",
+      "grades": [
+        {
+          "grade": "IT assets",
+          "sources": "Desktops, laptops, servers, printers, networking gear"
+        },
+        {
+          "grade": "Electrical",
+          "sources": "Panels, switchgear, starters, transformers, cables"
+        },
+        {
+          "grade": "Lead acid batteries",
+          "sources": "UPS, inverter and forklift batteries"
+        },
+        {
+          "grade": "Air conditioners",
+          "sources": "Split and window units, cassette ACs, chillers"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What happens to hard disks?",
+          "a": "We can remove and hand back drives, or have them physically destroyed in front of your team."
+        },
+        {
+          "q": "Do you give documents for e-waste?",
+          "a": "Yes, a GST invoice and weighment slip for every lot. Ask us about recycler certificates for your compliance file."
+        }
+      ]
+    },
+    {
+      "slug": "plant-dismantling",
+      "name": "Plant and machinery dismantling",
+      "short": "Shutdowns and closures",
+      "image": "yard",
+      "keyword": "factory dismantling and scrap buyer",
+      "lead": "Complete clearance of closed units, old sheds, process lines and machinery. We quote one price for the lot, dismantle safely and leave the site clean.",
+      "grades": [
+        {
+          "grade": "Process plants",
+          "sources": "Tanks, reactors, pipelines, structures"
+        },
+        {
+          "grade": "Textile units",
+          "sources": "Looms, processing machines, boilers, sheds"
+        },
+        {
+          "grade": "Sheds and structures",
+          "sources": "Roof sheets, trusses, columns, mezzanines"
+        },
+        {
+          "grade": "Utilities",
+          "sources": "Boilers, compressors, DG sets, cooling towers"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do you buy the whole plant as one lot?",
+          "a": "Yes. We inspect, give a single lot price and handle dismantling, cutting and transport."
+        },
+        {
+          "q": "How long does dismantling take?",
+          "a": "It depends on the size of the plant. We share a work plan with dates after the site visit."
+        }
+      ]
+    }
+  ]
+}
