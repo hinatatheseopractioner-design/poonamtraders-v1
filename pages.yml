@@ -1,0 +1,272 @@
+media:
+  input: assets/uploads
+  output: assets/uploads
+
+settings:
+  content:
+    merge: true
+
+actions:
+  - name: rebuild
+    label: Rebuild site and refresh LME prices
+    workflow: deploy.yml
+
+content:
+  # ---------- Blog ----------
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: content/posts
+    format: yaml-frontmatter
+    view:
+      fields: [title, category, date]
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Meta description (about 150 characters)
+        type: text
+        required: true
+      - name: date
+        label: Publish date
+        type: date
+        required: true
+      - name: category
+        label: Category
+        type: select
+        options:
+          values: [Guides, Grades, Compliance, News]
+      - name: read_minutes
+        label: Read time (minutes)
+        type: number
+      - name: photo
+        label: Cover photo (leave empty to keep the default)
+        type: image
+      - name: draft
+        label: Draft (hide from site)
+        type: boolean
+      - name: body
+        label: Article
+        type: rich-text
+
+  # ---------- Scrap rates ----------
+  - name: rates
+    label: Scrap rates
+    type: file
+    path: content/rates.json
+    fields:
+      - name: updated
+        label: Last updated (shown on site, e.g. 25 December 2026)
+        type: string
+      - name: show_sample_notice
+        label: Show "sample rates" notice
+        type: boolean
+      - name: rates
+        label: Rates (Rs per kg, before GST)
+        type: object
+        list: true
+        fields:
+          - name: category
+            type: select
+            options:
+              values: [Ferrous, Non ferrous, Paper, Plastic, E-waste]
+          - name: grade
+            type: string
+          - name: source
+            label: Typical source
+            type: string
+          - name: low
+            label: Low (Rs/kg)
+            type: number
+          - name: high
+            label: High (Rs/kg)
+            type: number
+
+  - name: market
+    label: LME live prices
+    type: file
+    path: content/market.json
+    fields:
+      - name: enabled
+        label: Show LME reference prices on the site
+        type: boolean
+      - name: note
+        label: Note under the prices
+        type: string
+      - name: updated
+        label: Last fetched (filled automatically every morning)
+        type: string
+
+  # ---------- Business ----------
+  - name: settings
+    label: Business details and SEO
+    type: file
+    path: content/settings.json
+    fields:
+      - { name: business_name, label: Business name, type: string }
+      - { name: tagline, label: Tagline under logo, type: string }
+      - { name: domain, label: "Website address (no slash at end, e.g. https://www.poonamtraders.in)", type: string }
+      - { name: contact_person, label: Contact person, type: string }
+      - { name: phone_display, label: "Phone as shown (e.g. +91 97374 44434)", type: string }
+      - { name: phone_tel, label: "Phone for call links (e.g. +919737444434)", type: string }
+      - { name: whatsapp, label: "WhatsApp number with 91, no plus (e.g. 919737444434)", type: string }
+      - { name: street, label: Street address, type: string }
+      - { name: city, label: City, type: string }
+      - { name: state, label: State, type: string }
+      - { name: postcode, label: PIN code, type: string }
+      - { name: hours_text, label: Working hours (shown on site), type: string }
+      - { name: hours_schema, label: "Working hours for Google (e.g. Mo-Su 09:00-20:00)", type: string }
+      - { name: gstin, label: GSTIN (optional), type: string }
+      - { name: since, label: Year started (optional), type: string }
+      - { name: show_dismantling, label: Show plant dismantling page, type: boolean }
+      - { name: region, label: Region name, type: string }
+      - { name: google_analytics_id, label: "Google Analytics 4 ID (G-XXXXXXX)", type: string }
+      - { name: gsc_verification, label: "Search Console verification code (content of the meta tag only)", type: string }
+
+  # ---------- Pages ----------
+  - name: home
+    label: Home page
+    type: file
+    path: content/home.json
+    fields:
+      - { name: badge, label: Badge above headline, type: string }
+      - { name: h1_before, label: Headline start, type: string }
+      - { name: h1_highlight, label: Headline green words, type: string }
+      - { name: h1_after, label: Headline end, type: string }
+      - { name: lead, label: Text under headline, type: text }
+      - { name: estates, label: Estates in the scrolling strip, type: string, list: true }
+      - { name: quote, label: Big quote, type: text }
+      - { name: quote_highlight, label: Green words inside the quote, type: string }
+      - { name: quote_sub, label: Text under quote, type: text }
+      - { name: sell_title, label: "Sell section title line 1", type: string }
+      - { name: sell_title_2, label: "Sell section title line 2 (green)", type: string }
+      - { name: sell_text, label: Sell section text, type: text }
+      - { name: sell_points, label: Sell section ticks, type: string, list: true }
+      - { name: sell_photo, label: Sell section photo (leave empty for default), type: image }
+      - name: faqs
+        label: FAQs
+        type: object
+        list: true
+        fields:
+          - { name: q, label: Question, type: string }
+          - { name: a, label: Answer, type: text }
+
+  - name: process
+    label: Promises and lifting steps
+    type: file
+    path: content/process.json
+    fields:
+      - name: promises
+        type: object
+        list: true
+        fields:
+          - { name: title, type: string }
+          - { name: text, type: text }
+      - name: steps
+        label: How a lifting works
+        type: object
+        list: true
+        fields:
+          - { name: title, type: string }
+          - { name: text, type: text }
+
+  - name: materials
+    label: Materials we buy
+    type: file
+    path: content/materials.json
+    fields:
+      - name: materials
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: slug, label: "Page URL name (no spaces, e.g. ferrous-scrap)", type: string }
+          - { name: short, label: Short line, type: string }
+          - { name: keyword, label: Main keyword, type: string }
+          - { name: lead, label: Intro text, type: text }
+          - { name: photo, label: Photo (leave empty for default), type: image }
+          - name: grades
+            type: object
+            list: true
+            fields:
+              - { name: grade, type: string }
+              - { name: sources, label: Typical sources, type: string }
+          - name: faqs
+            label: FAQs
+            type: object
+            list: true
+            fields:
+              - { name: q, label: Question, type: string }
+              - { name: a, label: Answer, type: text }
+
+  - name: locations
+    label: City pages
+    type: file
+    path: content/locations.json
+    fields:
+      - name: locations
+        type: object
+        list: true
+        fields:
+          - { name: city, label: City, type: string }
+          - { name: slug, label: "URL name (e.g. vapi)", type: string }
+          - { name: district, label: District, type: string }
+          - { name: areas, label: Industrial areas, type: string, list: true }
+          - { name: industries, label: Main industries, type: text }
+          - { name: note, label: Local note, type: text }
+
+  - name: industries
+    label: Industries
+    type: file
+    path: content/industries.json
+    fields:
+      - name: industries
+        type: object
+        list: true
+        fields:
+          - { name: name, type: string }
+          - { name: text, type: text }
+
+  - name: about
+    label: Who we are
+    type: file
+    path: content/about.json
+    fields:
+      - { name: pillars, label: Tags in the header, type: string, list: true }
+      - name: leaders
+        label: Leadership
+        type: object
+        list: true
+        fields:
+          - { name: name, type: string }
+          - { name: role, type: string }
+          - { name: initials, type: string }
+          - { name: bio, type: text }
+          - { name: phone, label: Phone (optional), type: string }
+      - name: values
+        type: object
+        list: true
+        fields:
+          - { name: title, type: string }
+          - { name: text, type: text }
+      - name: story
+        label: Our story timeline
+        type: object
+        list: true
+        fields:
+          - { name: title, type: string }
+          - { name: text, type: text }
+      - name: vision_mission
+        label: Vision, mission, goal
+        type: object
+        list: true
+        fields:
+          - { name: label, type: string }
+          - { name: title, type: string }
+          - { name: text, type: text }
