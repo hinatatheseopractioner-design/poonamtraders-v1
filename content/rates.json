@@ -1,0 +1,167 @@
+{
+  "updated": "24 December 2026",
+  "show_sample_notice": true,
+  "rates": [
+    {
+      "category": "Ferrous",
+      "grade": "HMS 1 and 2",
+      "source": "Structures, plates, machine frames",
+      "low": 30,
+      "high": 34
+    },
+    {
+      "category": "Ferrous",
+      "grade": "CRC and sheet cuttings",
+      "source": "Press shop offcuts, trimmings",
+      "low": 32,
+      "high": 36
+    },
+    {
+      "category": "Ferrous",
+      "grade": "Cast iron",
+      "source": "Pump bodies, castings, machine beds",
+      "low": 28,
+      "high": 32
+    },
+    {
+      "category": "Ferrous",
+      "grade": "MS turnings (dry)",
+      "source": "Lathe and CNC chips",
+      "low": 24,
+      "high": 28
+    },
+    {
+      "category": "Ferrous",
+      "grade": "Light iron and drums",
+      "source": "Racks, drums, sheds, panels",
+      "low": 24,
+      "high": 28
+    },
+    {
+      "category": "Non ferrous",
+      "grade": "Copper armature",
+      "source": "Motor and transformer winding",
+      "low": 700,
+      "high": 760
+    },
+    {
+      "category": "Non ferrous",
+      "grade": "Copper bright wire",
+      "source": "Stripped cable, busbar offcuts",
+      "low": 760,
+      "high": 810
+    },
+    {
+      "category": "Non ferrous",
+      "grade": "Brass (honey)",
+      "source": "Valves, fittings, solids",
+      "low": 460,
+      "high": 500
+    },
+    {
+      "category": "Non ferrous",
+      "grade": "Aluminium extrusion",
+      "source": "Sections, profiles, offcuts",
+      "low": 165,
+      "high": 185
+    },
+    {
+      "category": "Non ferrous",
+      "grade": "Aluminium cast",
+      "source": "Housings, cast parts",
+      "low": 130,
+      "high": 150
+    },
+    {
+      "category": "Non ferrous",
+      "grade": "SS 304",
+      "source": "Tanks, vessels, pipes, sheets",
+      "low": 100,
+      "high": 115
+    },
+    {
+      "category": "Non ferrous",
+      "grade": "SS 202",
+      "source": "Railings, low nickel sheets",
+      "low": 45,
+      "high": 55
+    },
+    {
+      "category": "Non ferrous",
+      "grade": "Lead",
+      "source": "Sheets, pipes, cable sheathing",
+      "low": 140,
+      "high": 160
+    },
+    {
+      "category": "Paper",
+      "grade": "OCC (corrugated boxes)",
+      "source": "Cartons, box cuttings",
+      "low": 9,
+      "high": 12
+    },
+    {
+      "category": "Paper",
+      "grade": "Kraft and core paper",
+      "source": "Cones, tubes, kraft reels",
+      "low": 7,
+      "high": 10
+    },
+    {
+      "category": "Paper",
+      "grade": "Duplex and grey board",
+      "source": "Mono cartons, print waste",
+      "low": 5,
+      "high": 7
+    },
+    {
+      "category": "Paper",
+      "grade": "Office records",
+      "source": "Files, printouts",
+      "low": 12,
+      "high": 14
+    },
+    {
+      "category": "Plastic",
+      "grade": "HDPE drums and carboys",
+      "source": "Empty, rinsed containers",
+      "low": 30,
+      "high": 38
+    },
+    {
+      "category": "Plastic",
+      "grade": "LDPE and stretch film",
+      "source": "Pallet wrap, liners",
+      "low": 25,
+      "high": 32
+    },
+    {
+      "category": "Plastic",
+      "grade": "PP woven and jumbo bags",
+      "source": "Sacks, FIBC bags",
+      "low": 12,
+      "high": 18
+    },
+    {
+      "category": "Plastic",
+      "grade": "PET",
+      "source": "Bottles, strapping",
+      "low": 18,
+      "high": 24
+    },
+    {
+      "category": "E-waste",
+      "grade": "Lead acid batteries",
+      "source": "UPS, inverter, forklift",
+      "low": 75,
+      "high": 90
+    },
+    {
+      "category": "E-waste",
+      "grade": "Mixed IT e-waste",
+      "source": "Desktops, servers, printers",
+      "low": 20,
+      "high": 35
+    }
+  ]
+}

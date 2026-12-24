@@ -1,0 +1,38 @@
+{
+  "promises": [
+    {
+      "title": "GST invoice",
+      "text": "Proper bill on every purchase, with e-way bill for lorry movement."
+    },
+    {
+      "title": "Weighbridge weight",
+      "text": "Every lorry is weighed on a weighbridge. You keep the slip."
+    },
+    {
+      "title": "Bank payment",
+      "text": "Payment by NEFT or RTGS to the company account. No cash dealings needed."
+    },
+    {
+      "title": "Our lorries and labour",
+      "text": "We bring the vehicle, loading team and gas cutting where needed."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Share the lot",
+      "text": "Tell us the material, rough quantity and plant location. Photos on WhatsApp help us quote faster."
+    },
+    {
+      "title": "Site visit and rate",
+      "text": "For bigger lots we inspect on site, then give a written rate per kg or per lot."
+    },
+    {
+      "title": "Lifting and weighment",
+      "text": "Our team loads the material. Each lorry is weighed and the slip is shared with your stores team."
+    },
+    {
+      "title": "Payment and papers",
+      "text": "Payment reaches your account with the GST invoice and weighment slips for your records."
+    }
+  ]
+}

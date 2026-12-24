@@ -1,0 +1,36 @@
+{
+  "industries": [
+    {
+      "name": "Textile and embroidery",
+      "text": "Loom and machine scrap, paper cones and cores, packing waste, MS and SS from processing houses."
+    },
+    {
+      "name": "Chemical and pharma",
+      "text": "SS vessels and pipelines, HDPE drums, MS structures, shutdown and plant closure scrap."
+    },
+    {
+      "name": "Engineering and fabrication",
+      "text": "MS turnings, sheet cuttings, cast iron, brass and copper offcuts on a monthly schedule."
+    },
+    {
+      "name": "Warehouses and logistics",
+      "text": "Corrugated boxes, stretch film, wooden and plastic pallets, racking."
+    },
+    {
+      "name": "Diamond and jewellery units",
+      "text": "Machines, electrical and IT scrap, office paper and records."
+    },
+    {
+      "name": "Construction and infrastructure",
+      "text": "TMT and structural steel, shuttering, site cabins, cables."
+    },
+    {
+      "name": "Offices and IT parks",
+      "text": "Computers, servers, UPS batteries, ACs and old furniture."
+    },
+    {
+      "name": "Packaging and printing",
+      "text": "Corrugation trims, duplex, kraft reels, film and core waste."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "pillars": [
+    "Fair weight",
+    "Clear rates",
+    "GST billing",
+    "Fast lifting"
+  ],
+  "leaders": [
+    {
+      "name": "Dinesh Prakash Singh",
+      "role": "Founder",
+      "initials": "DS",
+      "bio": "Built Poonam Traders from a yard in Udhna and handles quotes, site valuations and large lots.",
+      "phone": "+91 97374 44434"
+    },
+    {
+      "name": "Divyanshu Singh",
+      "role": "Operations and client relations",
+      "initials": "DS",
+      "bio": "Handles lifting schedules and client accounts across South Gujarat.",
+      "phone": ""
+    }
+  ],
+  "values": [
+    {
+      "title": "Fair weight",
+      "text": "Every lorry goes over a weighbridge and the slip goes to your stores team."
+    },
+    {
+      "title": "Honest rate",
+      "text": "We quote by grade so you can see exactly how the price is built."
+    },
+    {
+      "title": "On paper",
+      "text": "GST invoice, e-way bill and bank payment. Nothing your auditor will question."
+    },
+    {
+      "title": "On time",
+      "text": "We lift on the day we commit to, so your yard and gate stay clear."
+    },
+    {
+      "title": "Back into use",
+      "text": "Sorted scrap goes to melters, mills and recyclers and becomes raw material again."
+    }
+  ],
+  "story": [
+    {
+      "title": "Where it started",
+      "text": "Poonam Traders began as a family scrap trading business in Udhna, Surat, buying and sorting metal, paper and plastic."
+    },
+    {
+      "title": "Working with factories",
+      "text": "As Sachin and Pandesara grew, so did our work with textile and engineering units that needed a dependable scrap buyer."
+    },
+    {
+      "title": "Across South Gujarat",
+      "text": "Our lorries now lift from GIDC estates from Bharuch and Dahej in the north to Vapi and Umbergaon in the south."
+    },
+    {
+      "title": "Today",
+      "text": "One vendor for all plant scrap: regular lifting, tender bids and full plant dismantling, all on paper."
+    }
+  ],
+  "vision_mission": [
+    {
+      "label": "Vision",
+      "title": "Zero scrap to landfill from South Gujarat's industry",
+      "text": "Every kilo of metal, paper and plastic a plant throws out should go back into production."
+    },
+    {
+      "label": "Mission",
+      "title": "Make selling scrap simple for companies",
+      "text": "Clear rates, fair weight and clean paperwork, so purchase and accounts teams never have to chase."
+    },
+    {
+      "label": "Goal",
+      "title": "The first call for plant scrap in South Gujarat",
+      "text": "When a stores manager between Bharuch and Vapi has scrap to clear, we want to be the number they dial."
+    }
+  ]
+}
