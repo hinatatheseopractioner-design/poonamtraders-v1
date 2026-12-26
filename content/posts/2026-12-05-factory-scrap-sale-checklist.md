@@ -19,6 +19,6 @@ image: "yard"
 <h2>5. Weigh every vehicle</h2>
 <p>Take tare and gross weight on a weighbridge for every lorry and keep the slips with the gate pass.</p>
 <h2>6. Close the paperwork</h2>
-<p>Raise the invoice, generate the e-way bill and match the payment against the weighment slips. Our <a href="gst-tds-tcs-on-scrap-sale.html">GST, TDS and TCS guide</a> covers the tax side.</p>
+<p>Raise the invoice, generate the e-way bill and match the payment against the weighment slips. Our <a href="/blog/gst-tds-tcs-on-scrap-sale/">GST, TDS and TCS guide</a> covers the tax side.</p>
 <h2>7. Fix a schedule</h2>
 <p>Once the process works, set a weekly or monthly lifting day. Scrap stops piling up, and the stores team knows exactly when to expect the lorry.</p>
