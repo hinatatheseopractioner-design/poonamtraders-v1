@@ -262,8 +262,46 @@ def map_block(root=""):
 </div></section>
 '''
 
+# ---------- clean URLs ----------
+# Pages are generated under legacy keys like "ferrous-scrap.html"; ROUTES maps each key
+# to its clean, trailing slash URL. write() saves every page as <folder>/index.html and
+# rewrites every internal link, canonical, schema URL and sitemap entry to the final
+# 200 URL, so no internal link ever goes through a redirect.
+import re, posixpath
+def build_routes():
+    r = {"index.html": "/", "404.html": "/404.html", "sitemap.xml": "/sitemap.xml", "robots.txt": "/robots.txt"}
+    for k in ["materials", "industries", "service-areas", "scrap-rates", "blog", "who-we-are", "contact"]:
+        r[k + ".html"] = f"/{k}/"
+    for m in MATERIALS:
+        r[m["slug"] + ".html"] = f"/{m['slug']}/" if m["slug"] == "plant-dismantling" else f"/materials/{m['slug']}/"
+    for l in LOCATIONS:
+        r[f"industrial-scrap-buyer-{l['slug']}.html"] = f"/service-areas/{l['slug']}/"
+    for b in POSTS:
+        r[f"blog/{b['slug']}.html"] = f"/blog/{b['slug']}/"
+    return r
+ROUTES = None
+SKIP = ("http:", "https:", "tel:", "mailto:", "#", "data:", "//", "javascript:")
+def clean_href(val, base):
+    if not val or val.startswith(SKIP) or val.startswith("/"): return val
+    path, frag = (val.split("#", 1) + [""])[:2]
+    key = posixpath.normpath(posixpath.join(posixpath.dirname(base), path)).lstrip("./")
+    if key == ".": key = "index.html"
+    url = ROUTES.get(key, "/" + key)
+    return url + ("#" + frag if frag else "")
+def rewrite(s, base):
+    s = re.sub(r'(\s(?:href|src)=")([^"]*)(")', lambda m: m.group(1) + clean_href(m.group(2), base) + m.group(3), s)
+    s = re.sub(r"(this\.src=\\?')([^']*)(')", lambda m: m.group(1) + clean_href(m.group(2), base) + m.group(3), s)
+    s = re.sub(re.escape(D) + r"/([A-Za-z0-9_\-/]+\.html)", lambda m: D + ROUTES.get(m.group(1), "/" + m.group(1)), s)
+    return s
+def out_path(path):
+    if not path.endswith(".html") or path == "404.html": return path
+    return ROUTES[path].strip("/") + "/index.html" if ROUTES[path] != "/" else "index.html"
+
 def write(path, s):
-    p = os.path.join(OUT, path); os.makedirs(os.path.dirname(p), exist_ok=True)
+    global ROUTES
+    if ROUTES is None: ROUTES = build_routes()
+    if path.endswith((".html", ".xml", ".txt")): s = rewrite(s, path)
+    p = os.path.join(OUT, out_path(path)); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(s)
 
 PAGES = []
@@ -702,7 +740,9 @@ def contact_page():
     write("contact.html", s); page("contact.html", "0.8")
 
 def extras():
-    urls = "".join(f"<url><loc>{D}/{'' if p == 'index.html' else p}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>" for p, pr in PAGES)
+    global ROUTES
+    if ROUTES is None: ROUTES = build_routes()
+    urls = "".join(f"<url><loc>{D}{ROUTES[p]}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>" for p, pr in PAGES)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {D}/sitemap.xml\n")
     write("assets/logo.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">' + MARK[MARK.index(">") + 1:])
@@ -718,7 +758,7 @@ if __name__ == "__main__":
     rates_page(); blog_hub()
     for b in POSTS: blog_post(b)
     who_page(); contact_page(); extras()
-    nf = head("404.html", "Page not found | Poonam Traders", "This page does not exist. Go to the Poonam Traders home page or call for a scrap quote.", ld()).replace('content="index, follow, max-image-preview:large"', 'content="noindex"') + header() + f'''
+    nf = head("404.html", "Page not found | Poonam Traders", "This page does not exist. Go to the Poonam Traders home page or call for a scrap quote.", ld()).replace('content="index, follow, max-image-preview:large"', 'content="noindex"').replace(f'<link rel="canonical" href="{D}/404.html">\n', "").replace(f'<meta property="og:url" content="{D}/404.html">\n', "") + header() + f'''
 <section class="phero"><div class="wrap"><h1>Page not found</h1><p class="lead">The page you were looking for has moved or does not exist.</p>
 <div class="h-b"><a class="btn red" href="index.html">Go to home</a><a class="btn ghost" href="tel:{TEL}">{I["phone"]} {PH}</a></div></div></section>
 ''' + footer()
