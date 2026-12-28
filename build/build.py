@@ -167,7 +167,6 @@ def header(root="", cur=""):
 <a class="btn red hdr-q" href="{root}contact.html#quote">Sell scrap</a>
 <button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
 </div>
-<nav class="chipnav" aria-label="Quick links"><div class="wrap">{"".join(f'<a href="{root}{u}"{" aria-current=\"page\"" if n == cur else ""}>{n}</a>' for n, u in QUICK)}</div></nav>
 </header>
 <main id="main">
 '''
@@ -219,7 +218,7 @@ def footer(root=""):
 <div class="wrap f-bot"><span>© 2026 Poonam Traders, Surat. All rights reserved.</span></div>
 </footer>
 <a class="fwa" href="{wa()}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">{I["wa"]}<span>Chat with us</span></a>
-<nav class="tabbar" aria-label="App navigation"><a href="{root}index.html">{TAB_I["home"]}<span>Home</span></a><a href="{root}materials.html">{TAB_I["buy"]}<span>We buy</span></a><a href="{root}scrap-rates.html">{TAB_I["rate"]}<span>Rates</span></a><a href="{root}service-areas.html">{TAB_I["area"]}<span>Areas</span></a><a class="tb-call" href="tel:{TEL}">{I["phone"]}<span>Call</span></a></nav>
+
 <script src="{root}assets/main.js" defer></script>
 </body>
 </html>
@@ -385,7 +384,8 @@ def home():
     chips = [("Ferrous", "c1"), ("Copper", "c2"), ("Corrugated", "c3"), ("HDPE drums", "c4"), ("E-waste", "c5"), ("SS 304", "c6")]
     chip_h = "".join(f'<span class="fchip {c}">{I["check"]} {t}</span>' for t, c in chips)
     mats = "".join(f'<a class="mt" href="{m["slug"]}.html"><div class="mt-img">{img(m["img"], m["name"], "", 640, 440)}</div><div class="mt-b"><h3>{m["name"]}</h3><p>{m["short"]}</p><span class="mt-go">{I["arrow"]}</span></div></a>' for m in MATERIALS)
-    aud = "".join(f'<div class="dcard"><span class="fi">{IC[i]}</span><h3>{t}</h3><p>{d}</p><ul class="ticks">{"".join(f"<li>{I[chr(99)+chr(104)+chr(101)+chr(99)+chr(107)]} {x}</li>" for x in bl)}</ul><a class="btn red" href="{u}">{c} {I["arrow"]}</a></div>' for i, t, d, bl, u, c in AUD)
+    PILE = {"factory": "factory", "box": "warehouse", "crane": "closure"}
+    aud = "".join(f'<div class="dcard"><img class="dc-pile" src="assets/img/pile-{PILE.get(i, "factory")}.svg" alt="" width="260" height="180" loading="lazy"><span class="fi">{IC[i]}</span><h3>{t}</h3><p>{d}</p><ul class="ticks">{"".join(f"<li>{I[chr(99)+chr(104)+chr(101)+chr(99)+chr(107)]} {x}</li>" for x in bl)}</ul><a class="btn red" href="{u}">{c} {I["arrow"]}</a></div>' for i, t, d, bl, u, c in AUD)
     rr = "".join(f'<tr><th scope="row">{r[1]}<small>{r[2]}</small></th><td class="cat"><span class="tag">{r[0]}</span></td><td class="rt">₹{r[3]:,} – {r[4]:,}<small>per kg</small></td></tr>' for r in RATES[:8])
     posts = "".join(post_card(b) for b in POSTS[:3])
     s = head("index.html", title, desc, ld(faq_ld(HOME_FAQ), {"@type": "WebSite", "@id": D + "/#site", "url": D + "/", "name": "Poonam Traders", "publisher": {"@id": BIZ_ID}}, {"@type": "ItemList", "name": "Main navigation", "itemListElement": [{"@type": "SiteNavigationElement", "position": i + 1, "name": n, "url": D + "/" + ("" if u == "index.html" else u)} for i, (n, u) in enumerate(QUICK)]})) + header("", "Home") + f'''
@@ -444,7 +444,7 @@ def home():
 
 <section class="sec tint"><div class="wrap">
 <div class="shead c"><h2>Guides for plant teams</h2><p><a class="lnk" href="blog.html">All articles {I["arrow"]}</a></p></div>
-<div class="pgrid">{posts}</div>
+<div class="pgrid hsc">{posts}</div>
 </div></section>
 
 <section class="sec"><div class="wrap narrow">{faq_block(HOME_FAQ, "Questions companies ask us")}</div></section>
@@ -712,7 +712,7 @@ def blog_post(b):
 </aside>
 </div></section>
 <section class="sec soft"><div class="wrap"><div class="shead"><div><span class="eyebrow">Keep reading</span><h2>More from the blog</h2></div><p><a class="lnk" href="{R}blog.html">All articles {I["arrow"]}</a></p></div>
-<div class="pgrid">{"".join(post_card(x, R) for x in others)}</div></div></section>
+<div class="pgrid hsc">{"".join(post_card(x, R) for x in others)}</div></div></section>
 ''' + cta(R) + footer(R)
     write(path, s); page(path, "0.6")
 
