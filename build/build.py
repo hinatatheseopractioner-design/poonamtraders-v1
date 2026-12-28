@@ -202,7 +202,7 @@ def cta(root=""):
 
 def footer(root=""):
     sol = "".join(f'<li><a href="{root}{m["slug"]}.html">{m["name"]}</a></li>' for m in MATERIALS)
-    comp = "".join(f'<li><a href="{root}{u}">{n}</a></li>' for n, u in [("Who we are", "who-we-are.html"), ("Our story", "who-we-are.html#story"), ("Leadership", "who-we-are.html#leadership"), ("Industries", "industries.html"), ("Contact", "contact.html")])
+    comp = "".join(f'<li><a href="{root}{u}">{n}</a></li>' for n, u in [("Who we are", "who-we-are.html"), ("Our story", "who-we-are.html#story"), ("Leadership", "who-we-are.html#leadership"), ("Industries", "industries.html"), ("Contact", "contact.html"), ("Brand assets", "brand.html")])
     res = "".join(f'<li><a href="{root}{u}">{n}</a></li>' for n, u in [("Scrap rates today", "scrap-rates.html"), ("Blog", "blog.html")] + [(b["title"].split(":")[0], f"blog/{b['slug']}.html") for b in POSTS[:3]] + [("Service areas", "service-areas.html"), ("Sitemap", "sitemap.xml")])
     pop = ["industrial scrap buyer Surat", "scrap buyer Sachin GIDC", "scrap buyer Pandesara", "HMS scrap rate today", "copper scrap rate Surat", "SS 304 scrap buyer", "corrugated box waste buyer",
            "HDPE drum scrap buyer", "e-waste buyer Surat", "factory dismantling Gujarat", "scrap buyer Vapi GIDC", "scrap buyer Ankleshwar", "scrap buyer Dahej", "MS turnings buyer"]
@@ -273,7 +273,7 @@ def map_block(root=""):
 import re, posixpath
 def build_routes():
     r = {"index.html": "/", "404.html": "/404.html", "sitemap.xml": "/sitemap.xml", "robots.txt": "/robots.txt"}
-    for k in ["materials", "industries", "service-areas", "scrap-rates", "blog", "who-we-are", "contact"]:
+    for k in ["materials", "industries", "service-areas", "scrap-rates", "blog", "who-we-are", "contact", "brand"]:
         r[k + ".html"] = f"/{k}/"
     for m in MATERIALS:
         r[m["slug"] + ".html"] = f"/{m['slug']}/" if m["slug"] == "plant-dismantling" else f"/materials/{m['slug']}/"
@@ -503,6 +503,71 @@ def material_page(m):
 ''' + cta() + footer()
     s = s.replace('id="quote"', 'id="quote"', 1)
     write(path, s); page(path, "0.9")
+
+def brand_page():
+    B = "assets/brand/"
+    title = "Brand Assets and Logo | Poonam Traders"
+    desc = "Download the Poonam Traders logo, icon, colours and brand kit. Logos for light and dark backgrounds as SVG and PNG, with usage guidelines."
+    cols = [("Graphite", "#0F1113", "Backgrounds, header, dark panels"), ("Green", "#16A34A", "Primary brand colour, buttons, logo mark"),
+            ("Deep green", "#11803A", "Hover states, green text on light"), ("Mint", "#86E3A5", "Highlights on dark backgrounds"),
+            ("Mist", "#EFFAF2", "Light tints and cards"), ("Ink", "#14181C", "Body text on light backgrounds")]
+    sw = "".join(f'<button type="button" class="bsw" data-copy="{h}" aria-label="Copy {n} {h}"><span class="bsw-c" style="background:{h}"></span><b>{n}</b><code>{h}</code><small>{u}</small><em class="bcp" aria-hidden="true">Copied</em></button>' for n, h, u in cols)
+    short = f"Poonam Traders is an industrial scrap buyer based in Udhna, Surat. We buy ferrous, non ferrous, paper, plastic and e-waste scrap from plants across {REGION}, with weighbridge weight, GST invoices and bank payment."
+    long = (f"Poonam Traders is a family run industrial scrap buying business based in Udhna, Surat, serving factories, warehouses and project sites across {REGION}. "
+            "We buy iron and steel, copper, brass, aluminium, stainless steel, paper, plastic, batteries and IT e-waste, and handle plant dismantling. "
+            "Every lot is weighed on a certified weighbridge, billed with a GST invoice and paid by bank transfer. We bring our own lorries and loading labour, "
+            "so units can clear scrap without disturbing production.")
+    def dl(f, label): return f'<a class="bdl" href="{B}{f}" download>{label}</a>'
+    s = head("brand.html", title, desc, ld(crumbs_ld([("Home", ""), ("Brand assets", "brand.html")]))) + header("", "") + phero(
+        [("Home", "index.html"), ("Brand assets", "")], "Brand assets",
+        "Logos, icon, colours and copy for press, partners and directories. Download everything in one file or pick what you need.") + f'''
+<section class="sec"><div class="wrap">
+<div class="bkit"><div><h2 class="h3">Brand kit</h2><p>All logos, icons, colours and the README in one zip.</p></div><a class="btn red" href="{B}poonam-traders-brand-kit.zip" download>Download brand kit (.zip)</a></div>
+
+<h2 id="logo">Logo</h2>
+<div class="blg">
+<figure class="bcard bdk"><div class="bpv"><img src="{B}poonam-traders-logo-dark-bg.svg" alt="Poonam Traders logo for dark backgrounds" width="520" height="104" loading="lazy"></div><figcaption><b>For dark backgrounds</b><span>{dl("poonam-traders-logo-dark-bg.svg", "SVG")}{dl("poonam-traders-logo-dark-bg.png", "PNG")}</span></figcaption></figure>
+<figure class="bcard"><div class="bpv"><img src="{B}poonam-traders-logo-light-bg.svg" alt="Poonam Traders logo for light backgrounds" width="520" height="104" loading="lazy"></div><figcaption><b>For light backgrounds</b><span>{dl("poonam-traders-logo-light-bg.svg", "SVG")}{dl("poonam-traders-logo-light-bg.png", "PNG")}</span></figcaption></figure>
+</div>
+
+<h2 id="icon">Icon</h2>
+<p class="bnote">The પt mark on its own. Use it for profile pictures, app icons, WhatsApp and Google Business Profile.</p>
+<div class="bic">
+<figure class="bcard"><div class="bpv sq"><img src="{B}poonam-traders-icon-512.png" alt="Poonam Traders round icon" width="160" height="160" loading="lazy"></div><figcaption><b>Round icon</b><span>{dl("poonam-traders-icon.svg", "SVG")}{dl("poonam-traders-icon-512.png", "PNG 512")}{dl("poonam-traders-icon-1024.png", "PNG 1024")}{dl("poonam-traders-icon-round-800.png", "Round 800")}</span></figcaption></figure>
+<figure class="bcard"><div class="bpv sq"><img src="{B}poonam-traders-app-icon-square-1024.png" alt="Poonam Traders square app icon" width="160" height="160" loading="lazy"></div><figcaption><b>Square app icon</b><span>{dl("poonam-traders-app-icon-square-1024.png", "PNG 1024")}</span></figcaption></figure>
+<figure class="bcard bdk"><div class="bpv sq"><img src="{B}poonam-traders-whatsapp-dp-640.png" alt="Poonam Traders WhatsApp display picture" width="160" height="160" loading="lazy"></div><figcaption><b>WhatsApp DP</b><span>{dl("poonam-traders-whatsapp-dp-640.png", "PNG 640")}</span></figcaption></figure>
+</div>
+
+<h2 id="colours">Colours</h2>
+<p class="bnote">Click a colour to copy its hex code.</p>
+<div class="bsws">{sw}</div>
+
+<h2 id="type">Typography</h2>
+<div class="btype">
+<div class="bcard"><span class="bt1">Sora</span><p>Headings. Weights 700 and 800, tight letter spacing. Free from Google Fonts.</p></div>
+<div class="bcard"><span class="bt2">Manrope</span><p>Body text. Weights 400 to 600. Free from Google Fonts.</p></div>
+</div>
+
+<h2 id="about">About Poonam Traders</h2>
+<div class="bcopy">
+<div class="bcard"><div class="bch"><b>Short description</b><button type="button" class="btn ghost bcb" data-copy-el="bshort">Copy</button></div><p id="bshort">{short}</p></div>
+<div class="bcard"><div class="bch"><b>Long description</b><button type="button" class="btn ghost bcb" data-copy-el="blong">Copy</button></div><p id="blong">{long}</p></div>
+</div>
+
+<h2 id="usage">Usage guidelines</h2>
+<div class="bdo">
+<div class="bcard bok"><h3>Do</h3><ul><li>Use the logo files as provided</li><li>Use the dark background version on graphite or photos, the light version on white</li><li>Keep clear space around the logo at least the height of the t in the mark</li><li>Link to www.poonamtraders.com when you use the logo online</li></ul></div>
+<div class="bcard bno"><h3>Don't</h3><ul><li>Change the colours, stretch or rotate the logo</li><li>Add shadows, outlines or other effects</li><li>Redraw the mark or combine it with other logos</li><li>Use the name or logo in a way that suggests we endorse something we don't</li></ul></div>
+</div>
+<p class="small">Poonam Traders and the પt mark belong to Poonam Traders, Surat. These assets are for press, directories, partners and fair reference. For any other use, <a href="contact.html">contact us</a>.</p>
+</div></section>
+<script>
+document.addEventListener("click",function(e){{var b=e.target.closest("[data-copy],[data-copy-el]");if(!b)return;var t=b.dataset.copy||document.getElementById(b.dataset.copyEl).textContent;
+function ok(){{b.classList.add("done");var o=b.dataset.copyEl?b.textContent:null;if(o)b.textContent="Copied";setTimeout(function(){{b.classList.remove("done");if(o)b.textContent=o}},1400)}}
+if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){{}});}});
+</script>
+''' + footer()
+    write("brand.html", s); page("brand.html", "0.3")
 
 def industries_page():
     title = f"Industries We Buy Scrap From | Textile, Chemical, Engineering | Poonam Traders"
@@ -762,7 +827,7 @@ if __name__ == "__main__":
     for l in LOCATIONS: location_page(l)
     rates_page(); blog_hub()
     for b in POSTS: blog_post(b)
-    who_page(); contact_page(); extras()
+    who_page(); contact_page(); brand_page(); extras()
     nf = head("404.html", "Page not found | Poonam Traders", "This page does not exist. Go to the Poonam Traders home page or call for a scrap quote.", ld()).replace('content="index, follow, max-image-preview:large"', 'content="noindex"').replace(f'<link rel="canonical" href="{D}/404.html">\n', "").replace(f'<meta property="og:url" content="{D}/404.html">\n', "") + header() + f'''
 <section class="phero"><div class="wrap"><h1>Page not found</h1><p class="lead">The page you were looking for has moved or does not exist.</p>
 <div class="h-b"><a class="btn red" href="index.html">Go to home</a><a class="btn ghost" href="tel:{TEL}">{I["phone"]} {PH}</a></div></div></section>
