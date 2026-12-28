@@ -11,7 +11,6 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
   window.addEventListener('resize', function () { if (window.innerWidth > 1180) setOpen(false); });
   if (nav) nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
-  var cn = document.querySelector('.chipnav [aria-current]'); if (cn && cn.scrollIntoView) cn.parentNode.scrollLeft = cn.offsetLeft - 18;
 
   document.querySelectorAll('.dd-b').forEach(function (b) {
     b.addEventListener('click', function () {
