@@ -121,8 +121,11 @@ def head(path, title, desc, schema, root="", og_img=None, og_type="website"):
 <meta name="twitter:image" content="{ogi}">
 <meta name="geo.region" content="IN-GJ">
 <meta name="geo.placename" content="Surat">
-<link rel="icon" href="{root}assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="{root}favicon.ico" sizes="48x48">
+<link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{root}assets/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="{root}assets/apple-touch-icon.png">
+<link rel="manifest" href="{root}site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=Baloo+Bhai+2:wght@700&display=swap">
@@ -751,6 +754,8 @@ if __name__ == "__main__":
     if os.path.exists(OUT): shutil.rmtree(OUT)
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
     open(os.path.join(OUT, ".nojekyll"), "w").close()
+    for f in ("favicon.ico", "site.webmanifest"):
+        if os.path.exists(os.path.join(ROOT, f)): shutil.copy(os.path.join(ROOT, f), os.path.join(OUT, f))
     home(); materials_hub()
     for m in MATERIALS: material_page(m)
     industries_page(); areas_hub()
