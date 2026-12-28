@@ -155,8 +155,7 @@ def header(root="", cur=""):
         on = ' aria-current="page"' if cur == key else ""
         return f'<li class="dd"><a class="dd-a" href="{root}{hub}"{on}>{label}</a><button type="button" class="dd-b" aria-expanded="false" aria-label="Show {label} links"><i aria-hidden="true"></i></button><div class="mm">{inner}</div></li>'
     areas = [("Service areas", [(f"Scrap buyer in {l['city']}", f"industrial-scrap-buyer-{l['slug']}.html") for l in LOCATIONS] + [("All service areas", "service-areas.html")])]
-    company = [("Company", [("Who we are", "who-we-are.html"), ("Our story", "who-we-are.html#story"), ("Leadership", "who-we-are.html#leadership"), ("Contact", "contact.html")]),
-               ("Resources", [("Scrap rates today", "scrap-rates.html"), ("Blog", "blog.html"), ("Industries", "industries.html")])]
+    company = [("Company", [("Who we are", "who-we-are.html"), ("Our story", "who-we-are.html#story"), ("Leadership", "who-we-are.html#leadership"), ("Contact", "contact.html")])]
     sol = SOLUTIONS + [("Promo", [])]
     sol_html = dd("What we buy", SOLUTIONS, "Materials", "materials.html")
     simple = lambda n, u: f'<li><a href="{root}{u}"{" aria-current=\"page\"" if n == cur else ""}>{n}</a></li>'
