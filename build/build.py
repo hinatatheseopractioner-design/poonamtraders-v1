@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """Corporate B2B site generator for Poonam Traders. Run: python3 build2.py"""
-import os, json, html, shutil, urllib.parse
+import os, re, json, html, shutil, urllib.parse
 import datetime
 from data import (C, px, REGION, BIZ, PROMISES, STEPS, MATERIALS, MAT, INDUSTRIES, LOCATIONS, HOME, HOME_FAQ,
-                  RATES_UPDATED, RATES_SAMPLE, RATES, LEADERS, VALUES, STORY, MVG, PILLARS, POSTS, MARKET, ROOT)
+                  RATES_UPDATED, RATES_SAMPLE, RATES, LEADERS, VALUES, STORY, MVG, PILLARS, POSTS, MARKET, ROOT, PAGESEO)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "_site")
@@ -93,7 +93,41 @@ NAV_OLD = [("Materials", "materials.html"), ("Industries", "industries.html"), (
 GSC = f'<meta name="google-site-verification" content="{E(C["gsc"])}">\n' if C["gsc"] else ""
 GA = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={C["ga"]}"></script>\n'
       f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","{C["ga"]}");</script>\n') if C["ga"] else ""
+
+# ---------- per page SEO and schema overrides (Pages CMS: Page SEO and schema) ----------
+PAGE_KEYS = {"home": "index.html", "materials": "materials.html", "scrap_rates": "scrap-rates.html", "service_areas": "service-areas.html",
+             "industries": "industries.html", "who_we_are": "who-we-are.html", "contact": "contact.html", "blog": "blog.html", "brand": "brand.html"}
+OVR = {}
+for _k, _path in PAGE_KEYS.items():
+    if isinstance(PAGESEO.get(_k), dict): OVR[_path] = PAGESEO[_k]
+for _m in MATERIALS: OVR[_m["slug"] + ".html"] = _m.get("seo") or {}
+for _l in LOCATIONS: OVR[f"industrial-scrap-buyer-{_l['slug']}.html"] = _l.get("seo") or {}
+for _b in POSTS: OVR[f"blog/{_b['slug']}.html"] = _b.get("seo") or {}
+CUR = {"path": ""}
+
+def custom_schema(raw, where):
+    """Turns schema pasted in the CMS into JSON-LD script tags. Invalid JSON is skipped with a warning, so a typo never breaks the site."""
+    if not raw or not str(raw).strip(): return ""
+    txt = re.sub(r"(?is)</?script[^>]*>", "\n", str(raw)).strip()
+    blocks, dec, i = [], json.JSONDecoder(), 0
+    while i < len(txt):
+        while i < len(txt) and txt[i] in " \t\r\n,": i += 1
+        if i >= len(txt): break
+        try:
+            obj, i = dec.raw_decode(txt, i)
+        except ValueError as e:
+            print(f"WARNING: custom schema on {where} is not valid JSON, skipped ({e})"); return ""
+        blocks.extend(obj if isinstance(obj, list) else [obj])
+    return "".join('\n<script type="application/ld+json">' + json.dumps(b, ensure_ascii=False).replace("</", "<\\/") + "</script>" for b in blocks if isinstance(b, dict))
+
 def head(path, title, desc, schema, root="", og_img=None, og_type="website"):
+    CUR["path"] = path
+    o = OVR.get(path) or {}
+    title = (o.get("seo_title") or "").strip() or title
+    desc = (o.get("seo_description") or "").strip() or desc
+    if o.get("og_image"): og_img = abs_img(o["og_image"])
+    robots = "noindex, follow" if o.get("noindex") else "index, follow, max-image-preview:large"
+    schema = schema + custom_schema(o.get("schema"), path)
     url = D + "/" + ("" if path == "index.html" else path)
     ogi = og_img or D + "/assets/og-image.png"
     return f'''<!DOCTYPE html>
@@ -104,7 +138,7 @@ def head(path, title, desc, schema, root="", og_img=None, og_type="website"):
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="{robots}">
 <meta name="theme-color" content="#0f1113">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="Poonam Traders">
@@ -231,6 +265,9 @@ def crumbs(items, root=""):
     return '<nav class="crumbs" aria-label="Breadcrumb">' + " / ".join(out) + "</nav>"
 
 def phero(items, h1, lead, root="", photo=None, extra=""):
+    o = OVR.get(CUR["path"]) or {}
+    h1 = (o.get("h1") or "").strip() or h1
+    lead = (o.get("lead") or "").strip() or lead
     pic = f'<div class="ph-img">{img(photo, h1, root, 900, 600, eager=True)}</div>' if photo else ""
     return f'''<section class="phero{" has-img" if photo else ""}"><div class="wrap">
 <div class="ph-t">{crumbs(items, root)}<h1>{h1}</h1><p class="lead">{lead}</p>{extra}</div>{pic}
@@ -307,6 +344,7 @@ def write(path, s):
 
 PAGES = []
 def page(path, pri):
+    if (OVR.get(path) or {}).get("noindex"): return
     PAGES.append((path, pri))
 
 # ---------- pages ----------
@@ -372,6 +410,12 @@ FLOW = [("lift", "Lifted", "Our lorry and team load the scrap at your gate."), (
 AUD = [("factory", "Factories and plants", "Regular lifting from the production floor and stores, rated by grade every month.", ["Weekly or monthly lifting day", "Monthly rate sheet", "GST bill and weighbridge slip"], "contact.html#quote", "Set up regular lifting"),
        ("box", "Warehouses and offices", "Corrugated boxes, stretch film, pallets, old IT and UPS batteries on a fixed day.", ["Bins or bale collection", "Records shredding on request", "E-waste and batteries"], "paper-scrap.html", "Plan a pickup"),
        ("crane", "Plant closures", "Closed units, old sheds and machinery. One price for the lot, site left clean.", ["Single lot price", "Dismantling and gas cutting", "Site handed back clean"], "plant-dismantling.html", "Book a site visit")]
+if HOME.get("flow"):
+    FLOW = [(FLOW[i][0] if i < len(FLOW) else "new", x.get("title", ""), x.get("text", "")) for i, x in enumerate(HOME["flow"][:4])]
+if HOME.get("vendor_cards"):
+    _ic = ["factory", "box", "crane"]
+    AUD = [(_ic[i % 3], x.get("title", ""), x.get("text", ""), x.get("points") or [], x.get("link") or "contact.html#quote", x.get("button") or "Get a quote")
+           for i, x in enumerate(HOME["vendor_cards"][:3])]
 
 def home():
     title = f"Industrial Scrap Buyer in Surat and {REGION} | Poonam Traders"

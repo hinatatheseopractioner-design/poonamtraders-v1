@@ -48,13 +48,15 @@ for m in _j("materials.json")["materials"]:
     MATERIALS.append({"slug": m["slug"], "name": m["name"], "short": m["short"], "img": m.get("photo") or m.get("image") or "yard",
                       "kw": m.get("keyword", m["name"]), "lead": m["lead"],
                       "grades": [(g["grade"], g.get("sources", "")) for g in m.get("grades", [])],
-                      "faqs": [(f["q"], f["a"]) for f in m.get("faqs", [])]})
+                      "faqs": [(f["q"], f["a"]) for f in m.get("faqs", [])],
+                      "seo": {k: m.get(k) for k in ("seo_title", "seo_description", "schema", "noindex")}})
 MAT = {m["slug"]: m for m in MATERIALS}
 
 INDUSTRIES = [(x["name"], x["text"]) for x in _j("industries.json")["industries"]]
 
 LOCATIONS = [{"slug": l["slug"], "city": l["city"], "district": l.get("district", l["city"]), "areas": l["areas"],
-              "inds": l["industries"], "note": l["note"]} for l in _j("locations.json")["locations"]]
+              "inds": l["industries"], "note": l["note"], "rate_adjust": l.get("rate_adjust", 0),
+              "seo": {k: l.get(k) for k in ("seo_title", "seo_description", "schema", "noindex")}} for l in _j("locations.json")["locations"]]
 
 _a = _j("about.json")
 PILLARS = _a.get("pillars", [])
@@ -101,5 +103,12 @@ for path in glob.glob(os.path.join(CONTENT, "posts", "*.md")):
     d = d.isoformat() if hasattr(d, "isoformat") else str(d or "2026-01-01")[:10]
     POSTS.append({"slug": slug, "title": meta.get("title", slug), "desc": meta.get("description", ""), "date": d,
                   "cat": meta.get("category", "Guides"), "read": int(meta.get("read_minutes") or 4),
-                  "img": meta.get("photo") or meta.get("image") or "inspect", "body": _to_html(body)})
+                  "img": meta.get("photo") or meta.get("image") or "inspect", "body": _to_html(body),
+                  "seo": {k: meta.get(k) for k in ("seo_title", "schema", "noindex")}})
 POSTS.sort(key=lambda p: p["date"], reverse=True)
+
+
+try:
+    PAGESEO = _j("pages.json")
+except FileNotFoundError:
+    PAGESEO = {}
