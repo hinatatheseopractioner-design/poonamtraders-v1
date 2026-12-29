@@ -42,6 +42,19 @@ The old HTML files at the top of the repo from the first upload are no longer us
 - Change phone or address: Pages CMS > Business details and SEO.
 - Add Google Analytics or Search Console: paste the IDs in Business details and SEO > Save.
 
+## SEO titles, meta descriptions and schema
+
+Every page can be tuned from Pages CMS without touching code. Leave a field empty to keep the automatic version.
+
+- Home, What we buy, Scrap rates, Service areas, Industries, Who we are, Contact, Blog, Brand: **Page SEO and schema**
+- Each material page (Ferrous scrap, Plant dismantling and so on): **Materials we buy**, inside the material
+- Each city page: **City pages**, inside the city
+- Each blog post: inside the post
+
+Fields: SEO title, meta description, H1 and intro (hub pages), social share image, Hide from Google (noindex, also removes the page from the sitemap), and Extra schema markup.
+
+Extra schema markup takes JSON-LD and is added on top of the automatic schema (LocalBusiness, BreadcrumbList, FAQPage, Article, OfferCatalog). You can paste a full `<script type="application/ld+json">` block, a single JSON object, or a list of objects. If the JSON has a mistake, that page simply skips it and the build log shows a warning, so the site never breaks. Test schema at https://validator.schema.org before saving.
+
 ## Build locally (optional)
 
 ```
