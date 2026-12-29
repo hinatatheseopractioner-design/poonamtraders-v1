@@ -199,7 +199,7 @@ def head(path, title, desc, schema, root="", og_img=None, og_type="website"):
 <link rel="manifest" href="{root}site.webmanifest">
 <link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style>{CSS_MIN}</style>
+<link rel="stylesheet" href="/assets/style.css?v={CSSV}">
 {GSC}{GA}{schema}
 </head>
 <body>
