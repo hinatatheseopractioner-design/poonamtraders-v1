@@ -52,7 +52,11 @@ for m in _j("materials.json")["materials"]:
                       "seo": {k: m.get(k) for k in ("seo_title", "seo_description", "schema", "structured_data", "noindex")}})
 MAT = {m["slug"]: m for m in MATERIALS}
 
-INDUSTRIES = [(x["name"], x["text"]) for x in _j("industries.json")["industries"]]
+IND = [x for x in _j("industries.json")["industries"] if x.get("name")]
+for _x in IND:
+    _x["slug"] = re.sub(r"[^a-z0-9-]+", "-", (_x.get("slug") or _x["name"]).lower()).strip("-")
+    _x["seo"] = {k: _x.get(k) for k in ("seo_title", "seo_description", "schema", "structured_data", "noindex")}
+INDUSTRIES = [(x["name"], x.get("text", "")) for x in IND]
 
 LOCATIONS = [{"slug": l["slug"], "city": l["city"], "district": l.get("district", l["city"]), "areas": l["areas"],
               "inds": l["industries"], "note": l["note"], "rate_adjust": l.get("rate_adjust", 0),

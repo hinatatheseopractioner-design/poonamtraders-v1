@@ -4,7 +4,7 @@ import os, re, json, html, shutil, urllib.parse
 import datetime, hashlib
 from images import variants
 from data import (C, px, REGION, BIZ, PROMISES, STEPS, MATERIALS, MAT, INDUSTRIES, LOCATIONS, HOME, HOME_FAQ,
-                  RATES_UPDATED, RATES_SAMPLE, RATES, LEADERS, VALUES, STORY, MVG, PILLARS, POSTS, MARKET, ROOT, PAGESEO, NAV, CUSTOM_PAGES)
+                  RATES_UPDATED, RATES_SAMPLE, RATES, LEADERS, VALUES, STORY, MVG, PILLARS, POSTS, MARKET, ROOT, PAGESEO, NAV, CUSTOM_PAGES, IND)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "_site")
@@ -144,6 +144,7 @@ for _k, _path in PAGE_KEYS.items():
 for _m in MATERIALS: OVR[_m["slug"] + ".html"] = _m.get("seo") or {}
 for _l in LOCATIONS: OVR[f"industrial-scrap-buyer-{_l['slug']}.html"] = _l.get("seo") or {}
 for _b in POSTS: OVR[f"blog/{_b['slug']}.html"] = _b.get("seo") or {}
+for _i in IND: OVR[f"industry-{_i['slug']}.html"] = _i.get("seo") or {}
 for _p in CUSTOM_PAGES: OVR[_p["slug"] + ".html"] = {k: _p.get(k) for k in ("seo_title", "seo_description", "og_image", "noindex", "schema", "structured_data")}
 CUR = {"path": ""}
 
@@ -302,10 +303,14 @@ def nav_links(links):
         kind = (x.get("auto") or "").strip()
         if kind == "cities":
             out += [(f"Scrap buyer in {l['city']}", f"industrial-scrap-buyer-{l['slug']}.html") for l in LOCATIONS]
+        elif kind == "city_names":
+            out += [(l["city"], f"industrial-scrap-buyer-{l['slug']}.html") for l in LOCATIONS]
         elif kind == "materials":
             out += [(m["name"], f"{m['slug']}.html") for m in MATERIALS if not (m["slug"] == "plant-dismantling" and not BIZ["dismantling"])]
         elif kind == "latest_posts":
             out += [(b["title"].split(":")[0], f"blog/{b['slug']}.html") for b in POSTS[:3]]
+        elif kind == "industries":
+            out += [(i["name"], f"industry-{i['slug']}.html") for i in IND]
         elif kind == "custom_pages":
             out += [(cp.get("menu_label") or cp.get("title") or cp["slug"], f"/{cp['slug']}/") for cp in CUSTOM_PAGES]
         elif x.get("label") and x.get("link"):
@@ -458,6 +463,8 @@ def build_routes():
         r[f"industrial-scrap-buyer-{l['slug']}.html"] = f"/service-areas/{l['slug']}/"
     for b in POSTS:
         r[f"blog/{b['slug']}.html"] = f"/blog/{b['slug']}/"
+    for i in IND:
+        r[f"industry-{i['slug']}.html"] = f"/industries/{i['slug']}/"
     for cp in CUSTOM_PAGES:
         k, u = cp["slug"] + ".html", f"/{cp['slug']}/"
         if k in r or u in r.values() or cp["slug"] in RESERVED:
@@ -654,8 +661,8 @@ def materials_hub():
     title = "Scrap Materials We Buy in South Gujarat | Poonam Traders"
     desc = f"Industrial scrap grades we buy across {REGION}: HMS, MS turnings, copper, brass, aluminium, SS, OCC, HDPE, LDPE film, e-waste and plant dismantling."
     items = {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{D}/{m['slug']}.html", "name": m["name"]} for i, m in enumerate(MATERIALS)]}
-    s = head("materials.html", title, desc, ld(items, crumbs_ld([("Home", ""), ("Materials", "materials.html")]))) + header("", "Materials") + phero(
-        [("Home", "index.html"), ("Materials", "")], "Scrap materials we buy", "Six categories, each bought by grade. Click a category to see the grades and what we need from you to quote.") + f'''
+    s = head("materials.html", title, desc, ld(items, crumbs_ld([("Home", ""), ("What we buy", "materials.html")]))) + header("", "Materials") + phero(
+        [("Home", "index.html"), ("What we buy", "")], "Scrap materials we buy", "Six categories, each bought by grade. Click a category to see the grades and what we need from you to quote.") + f'''
 <section class="sec" aria-labelledby="mcats"><div class="wrap"><h2 id="mcats" class="sr">Scrap categories</h2><div class="mgrid">{mat_cards(above_fold=True)}</div></div></section>
 ''' + cta() + footer()
     write("materials.html", s); page("materials.html", "0.9")
@@ -670,8 +677,10 @@ def material_page(m):
     others = "".join(f'<li><a href="{x["slug"]}.html">{x["name"]}</a></li>' for x in MATERIALS if x is not m)
     svc = {"@type": "Service", "@id": f"{D}/{path}#service", "name": f"{m['name']} purchase", "serviceType": m["kw"], "provider": {"@id": BIZ_ID},
            "areaServed": [l["city"] for l in LOCATIONS], "description": m["lead"]}
-    s = head(path, title, desc, ld(svc, crumbs_ld([("Home", ""), ("Materials", "materials.html"), (m["name"], path)]), faq_ld(m["faqs"])), og_img=abs_img(m["img"])) + header("", "Materials") + phero(
-        [("Home", "index.html"), ("Materials", "materials.html"), (m["name"], "")], f"{m['name']} buyer", m["lead"], "", m["img"],
+    # breadcrumb follows the URL: /materials/<slug>/ sits under What we buy, /plant-dismantling/ sits at the top level
+    trail = [("Home", "index.html")] + ([] if m["slug"] == "plant-dismantling" else [("What we buy", "materials.html")])
+    s = head(path, title, desc, ld(svc, crumbs_ld([(n, "" if u == "index.html" else u) for n, u in trail] + [(m["name"], path)]), faq_ld(m["faqs"])), og_img=abs_img(m["img"])) + header("", "Materials") + phero(
+        trail + [(m["name"], "")], f"{m['name']} buyer", m["lead"], "", m["img"],
         f'<div class="h-b"><a class="btn red" href="#quote">Get a quote</a><a class="btn ghost" href="tel:{TEL}">{I["phone"]} {PH}</a></div>') + f'''
 <section class="sec"><div class="wrap two">
 <article class="prose">
@@ -762,13 +771,54 @@ if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){{}});
 def industries_page():
     title = "Industries We Buy Scrap From in Gujarat | Poonam Traders"
     desc = f"Scrap purchase for textile, chemical, pharma, engineering, warehouse, diamond, construction, IT and packaging units across {REGION}."
-    cards = "".join(f'<div class="ind"><h2 class="h3">{a}</h2><p>{b}</p></div>' for a, b in INDUSTRIES)
+    cards = "".join(f'<a class="ind" href="industry-{i["slug"]}.html"><h2 class="h3">{E(i["name"])}</h2><p>{E(i.get("text", ""))}</p><span class="more">See what we buy {I["arrow"]}</span></a>' for i in IND)
     s = head("industries.html", title, desc, ld(crumbs_ld([("Home", ""), ("Industries", "industries.html")]))) + header("", "Industries") + phero(
         [("Home", "index.html"), ("Industries", "")], "Industries we work with", f"Every plant throws up different scrap. These are the units we lift from most often across {REGION}.") + f'''
 <section class="sec"><div class="wrap"><div class="igrid">{cards}</div></div></section>
 <section class="sec soft"><div class="wrap"><div class="shead"><div><span class="eyebrow">Process</span><h2>How a lifting works</h2></div></div><ol class="steps">{steps()}</ol></div></section>
 ''' + cta() + footer()
     write("industries.html", s); page("industries.html", "0.8")
+
+IND_META_TITLE = "Scrap Buyer for {name} Units in Gujarat"
+def industry_page(ind):
+    path = f"industry-{ind['slug']}.html"
+    name = ind["name"]
+    title = fit([f"Scrap Buyer for {name} Units | Poonam Traders", f"{name} Scrap Buyer | Poonam Traders", f"{name} Scrap Buyer"], 60)
+    intro = _t(ind.get("intro")) or _t(ind.get("text"))
+    desc = fit([intro[:155].rsplit(" ", 1)[0] + "." if len(intro) > 155 else intro], 160)
+    if len(intro) > 155: desc = intro[:150].rsplit(" ", 1)[0].rstrip(",;:") + "."
+    mats = {m["slug"]: m for m in MATERIALS}
+    rows = "".join(
+        f'<tr><th scope="row">{E(_t(x.get("item")))}</th><td>{E(_t(x.get("detail")))}</td><td>'
+        + (f'<a href="{x["material"]}.html">{E(mats[x["material"]]["name"])}</a>' if x.get("material") in mats and not (x["material"] == "plant-dismantling" and not BIZ["dismantling"]) else "")
+        + "</td></tr>" for x in ind.get("scrap") or [] if _t(x.get("item")))
+    clusters = "".join(f"<li>{E(_t(c))}</li>" for c in ind.get("clusters") or [] if _t(c))
+    faqs = [(_t(x.get("q")), _t(x.get("a"))) for x in ind.get("faqs") or [] if _t(x.get("q")) and _t(x.get("a"))]
+    others = "".join(f'<li><a href="industry-{o["slug"]}.html">{E(o["name"])}</a></li>' for o in IND if o is not ind)
+    svc = {"@type": "Service", "@id": f"{D}/{path}#service", "name": f"Scrap buying for {name.lower()} units", "serviceType": "Industrial scrap buying",
+           "provider": {"@id": BIZ_ID}, "audience": {"@type": "BusinessAudience", "name": f"{name} units"},
+           "areaServed": [{"@type": "City", "name": l["city"]} for l in LOCATIONS], "description": intro}
+    notes = f'<div class="ind-note"><b>Good to know.</b> {E(_t(ind.get("notes")))}</div>' if _t(ind.get("notes")) else ""
+    s = head(path, title, desc, ld(svc, crumbs_ld([("Home", ""), ("Industries", "industries.html"), (name, path)]), *([faq_ld(faqs)] if faqs else []))) + header("", "Industries") + phero(
+        [("Home", "index.html"), ("Industries", "industries.html"), (name, "")], f"Scrap buyer for {name.lower()} units", E(intro), "", None,
+        f'<div class="h-b"><a class="btn red" href="#quote">Get a quote</a><a class="btn ghost" href="tel:{TEL}">{I["phone"]} {PH}</a></div>') + f'''
+<section class="sec"><div class="wrap narrow">
+<h2>Scrap we buy from {E(name.lower())} units</h2>
+<div class="tbl"><table class="gtab ind-tab"><thead><tr><th scope="col">Scrap</th><th scope="col">What it usually is</th><th scope="col">Category</th></tr></thead><tbody>{rows}</tbody></table></div>
+{notes}
+</div></section>
+<section class="sec soft"><div class="wrap narrow">
+<h2>Where we lift</h2>
+<p>We lift from {E(name.lower())} units across {REGION}, including:</p>
+<ul class="chips2">{clusters}</ul>
+<p><a class="lnk" href="service-areas.html">See all service areas {I["arrow"]}</a></p>
+</div></section>
+<section class="sec"><div class="wrap"><div class="shead"><div><span class="eyebrow">Process</span><h2>How a lifting works</h2></div></div><ol class="steps">{steps()}</ol></div></section>
+{"<section class='sec soft'><div class='wrap narrow'>" + faq_block(faqs) + "</div></section>" if faqs else ""}
+<section class="sec"><div class="wrap narrow"><h2>Other industries we work with</h2><ul class="mlist">{others}</ul></div></section>
+<section class="sec soft" id="quote"><div class="wrap narrow">{quote_form(title=f"Request a quote for your {name.lower()} unit")}</div></section>
+''' + cta() + footer()
+    write(path, s); page(path, "0.7")
 
 def areas_hub():
     title = f"Scrap Buyer Service Areas in {REGION} | Poonam Traders"
@@ -891,8 +941,8 @@ def blog_post(b):
            "author": {"@type": "Organization", "@id": BIZ_ID, "name": "Poonam Traders"}, "publisher": {"@id": BIZ_ID},
            "mainEntityOfPage": f"{D}/{path}", "image": abs_img(b["img"]), "articleSection": b["cat"]}
     mats = "".join(f'<li><a href="{R}{m["slug"]}.html">{m["name"]}</a></li>' for m in MATERIALS)
-    s = head(path, fit([b["title"] + B, b["title"]], 60), b["desc"], ld(art, crumbs_ld([("Home", ""), ("Blog", "blog.html"), (b["title"], path)])), R, abs_img(b["img"]), "article") + header(R, "Blog") + f'''
-<section class="phero"><div class="wrap narrowh">{crumbs([("Home", "index.html"), ("Blog", "blog.html"), (b["cat"], "")], R)}
+    s = head(path, fit([b["title"] + B, b["title"]], 60), b["desc"], ld(art, crumbs_ld([("Home", ""), ("Blog", "blog.html"), (b["title"].split(":")[0].strip(), path)])), R, abs_img(b["img"]), "article") + header(R, "Blog") + f'''
+<section class="phero"><div class="wrap narrowh">{crumbs([("Home", "index.html"), ("Blog", "blog.html"), (b["title"].split(":")[0].strip(), "")], R)}
 <span class="pc-m"><b>{b["cat"]}</b> · {fdate(b["date"])} · {b["read"]} min read</span><h1>{b["title"]}</h1><p class="lead">{b["desc"]}</p></div></section>
 <section class="sec"><div class="wrap two">
 <article class="prose post"><div class="post-img">{img(b["img"], b["title"], R, 1000, 600, eager=True, sizes="(min-width: 920px) 880px, 100vw")}</div>{b["body"].replace('src="/assets/', 'src="' + R + 'assets/').replace('src="assets/', 'src="' + R + 'assets/')}
@@ -928,9 +978,9 @@ def who_page():
             ("Do you buy from households?", "We focus on companies and bulk lots. For small household quantities a local kabadiwala is usually the better option."),
             ("How do I get a quote?", f"Call {PH}, message us on WhatsApp or fill the quote form with your material and location.")]
     people = [{"@type": "Person", "name": n, "jobTitle": r, "worksFor": {"@id": BIZ_ID}} for n, r, *_ in LEADERS]
-    s = head("who-we-are.html", title, desc, ld({"@type": "AboutPage", "url": D + "/who-we-are.html", "about": {"@id": BIZ_ID}}, *people, crumbs_ld([("Home", ""), ("Who we are", "who-we-are.html")]), faq_ld(faqs))) + header("", "Who we are") + f'''
+    s = head("who-we-are.html", title, desc, ld({"@type": "AboutPage", "url": D + "/who-we-are.html", "about": {"@id": BIZ_ID}}, *people, crumbs_ld([("Home", ""), ("About us", "who-we-are.html")]), faq_ld(faqs))) + header("", "Who we are") + f'''
 <section class="whero"><div class="wrap">
-<div class="wh-t">{crumbs([("Home", "index.html"), ("Who we are", "")])}
+<div class="wh-t">{crumbs([("Home", "index.html"), ("About us", "")])}
 <h1>Clearing South Gujarat's industrial scrap, one lot at a time</h1>
 <p class="lead">A family run scrap trading business from Udhna, Surat, buying metal, paper, plastic and e-waste scrap from factories across {REGION}.</p>
 <ul class="pills">{pills}</ul>
@@ -1072,7 +1122,9 @@ if __name__ == "__main__":
         if os.path.exists(os.path.join(ROOT, f)): shutil.copy(os.path.join(ROOT, f), os.path.join(OUT, f))
     home(); materials_hub()
     for m in MATERIALS: material_page(m)
-    industries_page(); areas_hub()
+    industries_page()
+    for i in IND: industry_page(i)
+    areas_hub()
     for l in LOCATIONS: location_page(l)
     rates_page(); blog_hub()
     for b in POSTS: blog_post(b)
