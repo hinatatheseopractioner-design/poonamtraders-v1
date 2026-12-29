@@ -2,35 +2,584 @@
   "industries": [
     {
       "name": "Textile and embroidery",
-      "text": "Loom and machine scrap, paper cones and cores, packing waste, MS and SS from processing houses."
+      "slug": "textile",
+      "text": "Loom and machine scrap, paper cones and cores, packing waste, MS and SS from processing houses.",
+      "intro": "Weaving sheds, embroidery units and dyeing and processing houses in Surat throw up steady scrap: old looms and spares, paper cones and cores, packing waste and stainless steel from processing machines. We buy it all in one lifting, by grade, with a GST bill.",
+      "clusters": [
+        "Sachin GIDC",
+        "Pandesara GIDC",
+        "Palsana",
+        "Kadodara",
+        "Kim",
+        "Udhna"
+      ],
+      "scrap": [
+        {
+          "item": "Old looms and loom spares",
+          "detail": "Rapier, water jet and power loom frames, beams and spares, bought as machinery or as heavy MS",
+          "material": "ferrous-scrap"
+        },
+        {
+          "item": "Embroidery machines",
+          "detail": "Old multi head machines and frames, with motors and panels sorted out",
+          "material": "plant-dismantling"
+        },
+        {
+          "item": "Stainless steel from processing",
+          "detail": "Jet dyeing vessels, tanks and pipelines from processing houses, rated by SS grade",
+          "material": "non-ferrous-scrap"
+        },
+        {
+          "item": "Paper cones and cores",
+          "detail": "Yarn cones, tubes and cores, collected in bulk or bales",
+          "material": "paper-scrap"
+        },
+        {
+          "item": "Packing waste",
+          "detail": "Corrugated boxes, bags and stretch film from yarn and fabric packing",
+          "material": "paper-scrap"
+        },
+        {
+          "item": "Motors, cables and panels",
+          "detail": "Copper wound motors, wiring and old electrical panels",
+          "material": "non-ferrous-scrap"
+        }
+      ],
+      "notes": "Units that are upgrading looms can sell the old machines and the shed scrap in one lot. We quote machines and loose scrap separately, so working machines are not priced as scrap.",
+      "faqs": [
+        {
+          "q": "Do you buy old looms that still run?",
+          "a": "Yes. Running looms are quoted as machines, which pays more than scrap. Share the make, count and photos and we come back with both prices."
+        },
+        {
+          "q": "Do you take paper cones in small quantities?",
+          "a": "We prefer a lifting of a few hundred kg or more. Smaller units can store cones and call us once a month."
+        }
+      ],
+      "seo_title": "",
+      "seo_description": "",
+      "noindex": false,
+      "schema": "",
+      "structured_data": []
     },
     {
-      "name": "Chemical and pharma",
-      "text": "SS vessels and pipelines, HDPE drums, MS structures, shutdown and plant closure scrap."
+      "name": "Chemical and dyes",
+      "slug": "chemical",
+      "text": "SS vessels and pipelines, HDPE drums, MS structures, shutdown and plant closure scrap.",
+      "intro": "Chemical, dyes and intermediates plants in Ankleshwar, Vapi, Dahej and Sachin generate heavy scrap during shutdowns, line changes and closures: SS vessels and pipelines, MS structures, motors, cables and drums. We buy it by grade, weighed on a public weighbridge.",
+      "clusters": [
+        "Ankleshwar GIDC",
+        "Panoli GIDC",
+        "Jhagadia GIDC",
+        "Dahej",
+        "Vapi GIDC",
+        "Sarigam GIDC",
+        "Sachin GIDC"
+      ],
+      "scrap": [
+        {
+          "item": "SS vessels, columns and pipelines",
+          "detail": "SS 304 and SS 316 equipment from process blocks, rated separately by grade",
+          "material": "non-ferrous-scrap"
+        },
+        {
+          "item": "MS structures and pipe racks",
+          "detail": "Structural steel, platforms and pipe racks, cut to size on site",
+          "material": "ferrous-scrap"
+        },
+        {
+          "item": "Motors, pumps and cables",
+          "detail": "Copper wound motors, pump sets and power cables",
+          "material": "non-ferrous-scrap"
+        },
+        {
+          "item": "HDPE and MS drums",
+          "detail": "Empty drums that are cleaned and decontaminated as per your process",
+          "material": "plastic-scrap"
+        },
+        {
+          "item": "Old plant and machinery",
+          "detail": "Full blocks or units on closure, quoted as one lot",
+          "material": "plant-dismantling"
+        }
+      ],
+      "notes": "Drums, barrels and liners that held hazardous chemicals are listed as hazardous waste under the Hazardous and Other Wastes (Management and Transboundary Movement) Rules, 2016. Tell us what each lot held before lifting, so it goes through the right channel with the right papers. Clean, non hazardous drums and general plant scrap we buy directly.",
+      "faqs": [
+        {
+          "q": "Can you lift during a planned shutdown?",
+          "a": "Yes. Share the shutdown dates and the expected scrap list in advance, and we plan manpower, gas cutting and lorries for those days."
+        },
+        {
+          "q": "Do you buy chemical drums?",
+          "a": "Clean and decontaminated drums, yes. Drums that still carry hazardous residue must go through an authorised channel under the 2016 rules, so tell us what the drums held first."
+        }
+      ],
+      "seo_title": "",
+      "seo_description": "",
+      "noindex": false,
+      "schema": "",
+      "structured_data": []
+    },
+    {
+      "name": "Pharmaceutical",
+      "slug": "pharmaceutical",
+      "text": "SS 316 equipment, cleanroom panels, drums, cartons and IT scrap from API and formulation plants.",
+      "intro": "API and formulation plants in Ankleshwar, Jhagadia, Dahej and Vapi replace equipment often for upgrades and audits. That frees up SS 316 reactors and pipelines, panels, utilities, packaging waste and IT equipment. We buy it in planned liftings with full documentation.",
+      "clusters": [
+        "Ankleshwar GIDC",
+        "Jhagadia GIDC",
+        "Dahej",
+        "Vapi GIDC",
+        "Sarigam GIDC"
+      ],
+      "scrap": [
+        {
+          "item": "SS 316 and SS 304 equipment",
+          "detail": "Reactors, receivers, dryers and pipelines from process areas, rated by grade",
+          "material": "non-ferrous-scrap"
+        },
+        {
+          "item": "Utility equipment",
+          "detail": "Old chillers, boilers, compressors and AHUs",
+          "material": "plant-dismantling"
+        },
+        {
+          "item": "Copper and aluminium",
+          "detail": "Cooling coils, cables, busbars and AHU coils",
+          "material": "non-ferrous-scrap"
+        },
+        {
+          "item": "Cartons and packing waste",
+          "detail": "Shipper cartons, duplex and kraft from stores and dispatch",
+          "material": "paper-scrap"
+        },
+        {
+          "item": "IT and lab electronics",
+          "detail": "Computers, UPS units and old instruments",
+          "material": "e-waste-battery-scrap"
+        }
+      ],
+      "notes": "Pharma sites usually need gate passes, a vendor code and a clean site handover. Tell us your process and we work to it. Process equipment should be cleaned and released by your EHS team before we cut or lift it.",
+      "faqs": [
+        {
+          "q": "Do you work with our vendor registration process?",
+          "a": "Yes. We share GST, PAN and bank details for vendor registration, and we bill every lifting."
+        },
+        {
+          "q": "Can you dismantle equipment inside the block?",
+          "a": "Yes, once the area and the equipment are released by your team. We bring our own gas cutting and loading crew."
+        }
+      ],
+      "seo_title": "",
+      "seo_description": "",
+      "noindex": false,
+      "schema": "",
+      "structured_data": []
     },
     {
       "name": "Engineering and fabrication",
-      "text": "MS turnings, sheet cuttings, cast iron, brass and copper offcuts on a monthly schedule."
+      "slug": "engineering",
+      "text": "MS turnings, sheet cuttings, cast iron, brass and copper offcuts on a monthly schedule.",
+      "intro": "CNC shops, fabrication units and heavy engineering plants produce scrap every day: MS turnings and borings, sheet cuttings, cast iron, brass and copper offcuts. We set up a regular lifting schedule so it never piles up on your shop floor.",
+      "clusters": [
+        "Udhna",
+        "Pandesara GIDC",
+        "Hazira",
+        "Bhestan",
+        "Vapi GIDC",
+        "Ankleshwar GIDC"
+      ],
+      "scrap": [
+        {
+          "item": "MS turnings and borings",
+          "detail": "From CNC and lathe work, kept separate from cast iron for a better rate",
+          "material": "ferrous-scrap"
+        },
+        {
+          "item": "Sheet and plate cuttings",
+          "detail": "CRC, HR and plate offcuts from laser, shearing and fabrication",
+          "material": "ferrous-scrap"
+        },
+        {
+          "item": "Cast iron",
+          "detail": "Boring chips and broken castings",
+          "material": "ferrous-scrap"
+        },
+        {
+          "item": "Brass and copper offcuts",
+          "detail": "Turnings, rods and offcuts, weighed and paid separately",
+          "material": "non-ferrous-scrap"
+        },
+        {
+          "item": "Aluminium and SS",
+          "detail": "Extrusion offcuts, sheet and SS fabrication waste",
+          "material": "non-ferrous-scrap"
+        },
+        {
+          "item": "Old machines",
+          "detail": "Lathes, presses and old fabrication equipment",
+          "material": "plant-dismantling"
+        }
+      ],
+      "notes": "Turnings rate better when they are dry and kept away from coolant and mixed metals. A few separate bins on the shop floor usually pay for themselves in the first month.",
+      "faqs": [
+        {
+          "q": "Can you lift every week?",
+          "a": "Yes. Many engineering units are on a weekly or monthly schedule with us. We fix the day and come back on time."
+        },
+        {
+          "q": "Do oily turnings get a lower rate?",
+          "a": "Wet, oily turnings weigh more than the metal in them, so they are rated lower. Dry turnings get the full grade rate."
+        }
+      ],
+      "seo_title": "",
+      "seo_description": "",
+      "noindex": false,
+      "schema": "",
+      "structured_data": []
     },
     {
-      "name": "Warehouses and logistics",
-      "text": "Corrugated boxes, stretch film, wooden and plastic pallets, racking."
-    },
-    {
-      "name": "Diamond and jewellery units",
-      "text": "Machines, electrical and IT scrap, office paper and records."
-    },
-    {
-      "name": "Construction and infrastructure",
-      "text": "TMT and structural steel, shuttering, site cabins, cables."
-    },
-    {
-      "name": "Offices and IT parks",
-      "text": "Computers, servers, UPS batteries, ACs and old furniture."
+      "name": "Plastic processing and moulding",
+      "slug": "plastic-processing",
+      "text": "Moulding and extrusion rejects, lumps, purging, film and HDPE drums.",
+      "intro": "Moulding, extrusion and film units around Vapi, Umbergaon, Sarigam and Surat produce rejects, lumps, runners and packing film every shift. We buy them by polymer, so clean, sorted lots get a fair rate.",
+      "clusters": [
+        "Vapi GIDC",
+        "Umbergaon",
+        "Sarigam GIDC",
+        "Sachin GIDC",
+        "Bhilad"
+      ],
+      "scrap": [
+        {
+          "item": "Moulding rejects and runners",
+          "detail": "PP, HDPE, ABS and other polymers, sorted by type",
+          "material": "plastic-scrap"
+        },
+        {
+          "item": "Lumps and purging",
+          "detail": "Purging and start up lumps, rated by polymer",
+          "material": "plastic-scrap"
+        },
+        {
+          "item": "Film and roll ends",
+          "detail": "LDPE, LLDPE and stretch film roll ends and trims",
+          "material": "plastic-scrap"
+        },
+        {
+          "item": "HDPE drums and carboys",
+          "detail": "Raw material drums and carboys",
+          "material": "plastic-scrap"
+        },
+        {
+          "item": "Old moulds and machines",
+          "detail": "Mould bases, old moulding machines and auxiliaries",
+          "material": "plant-dismantling"
+        }
+      ],
+      "notes": "Mixed plastic is always rated at its lowest polymer. Keep each polymer in its own bag and mark it, and the whole lot goes at a better rate.",
+      "faqs": [
+        {
+          "q": "Do you buy mixed colour rejects?",
+          "a": "Yes. Colour does not change much for most grades. Mixing polymers does, so keep PP, HDPE and ABS apart."
+        },
+        {
+          "q": "What quantity do you need for a lifting?",
+          "a": "Around 500 kg or more of plastic makes a lifting worth it. Smaller units can store and call monthly."
+        }
+      ],
+      "seo_title": "",
+      "seo_description": "",
+      "noindex": false,
+      "schema": "",
+      "structured_data": []
     },
     {
       "name": "Packaging and printing",
-      "text": "Corrugation trims, duplex, kraft reels, film and core waste."
+      "slug": "packaging-printing",
+      "text": "Corrugation trims, duplex, kraft reels, film and core waste.",
+      "intro": "Corrugated box makers, printers and converters produce trims, damaged reels, duplex waste and cores daily. We place bins or bale collection on a schedule, so your floor stays clear and you get paid by weight.",
+      "clusters": [
+        "Vapi GIDC",
+        "Sarigam GIDC",
+        "Sachin GIDC",
+        "Kim",
+        "Udhna"
+      ],
+      "scrap": [
+        {
+          "item": "Corrugation trims and rejects",
+          "detail": "Edge trims, misprints and rejected boxes",
+          "material": "paper-scrap"
+        },
+        {
+          "item": "Kraft reels and reel ends",
+          "detail": "Damaged reels and reel ends, bought by weight",
+          "material": "paper-scrap"
+        },
+        {
+          "item": "Duplex and grey board",
+          "detail": "Printing and die cutting waste",
+          "material": "paper-scrap"
+        },
+        {
+          "item": "Paper cores",
+          "detail": "Reel cores and tubes",
+          "material": "paper-scrap"
+        },
+        {
+          "item": "Film and laminate waste",
+          "detail": "Stretch and shrink film, sorted from paper",
+          "material": "plastic-scrap"
+        },
+        {
+          "item": "Old machines",
+          "detail": "Corrugation, printing and die cutting machines",
+          "material": "plant-dismantling"
+        }
+      ],
+      "notes": "Wet paper loses weight and grade. Keep trims under a roof and baled if you can, and the rate holds up.",
+      "faqs": [
+        {
+          "q": "Do you collect daily trims?",
+          "a": "Yes. We set a schedule that suits your output, from daily to weekly, with bins or bales."
+        },
+        {
+          "q": "Do you buy old printing machines?",
+          "a": "Yes. Working machines are quoted as machines, others as heavy scrap."
+        }
+      ],
+      "seo_title": "",
+      "seo_description": "",
+      "noindex": false,
+      "schema": "",
+      "structured_data": []
+    },
+    {
+      "name": "Warehouses and logistics",
+      "slug": "warehousing-logistics",
+      "text": "Corrugated boxes, stretch film, wooden and plastic pallets, racking.",
+      "intro": "Warehouses and logistics parks along the highway build up packing waste fast: corrugated boxes, stretch film, broken plastic pallets and old racking. We lift on a fixed schedule and bill every lifting.",
+      "clusters": [
+        "Kim",
+        "Palsana",
+        "Kadodara",
+        "Bhilad",
+        "Vapi"
+      ],
+      "scrap": [
+        {
+          "item": "Corrugated boxes",
+          "detail": "Used and damaged cartons, loose or baled",
+          "material": "paper-scrap"
+        },
+        {
+          "item": "Stretch film",
+          "detail": "LDPE stretch and shrink film from unpacking",
+          "material": "plastic-scrap"
+        },
+        {
+          "item": "Plastic pallets and crates",
+          "detail": "Broken HDPE and PP pallets and crates",
+          "material": "plastic-scrap"
+        },
+        {
+          "item": "Racking and steel",
+          "detail": "Old racking, shelving and MS structures",
+          "material": "ferrous-scrap"
+        },
+        {
+          "item": "Office and IT scrap",
+          "detail": "Old computers, printers and UPS batteries from the site office",
+          "material": "e-waste-battery-scrap"
+        }
+      ],
+      "notes": "A baler on site pays off quickly for busy warehouses. Baled cartons and film take less space, are easier to lift and get a better rate.",
+      "faqs": [
+        {
+          "q": "Can you take racking when we relayout the warehouse?",
+          "a": "Yes. We dismantle and lift old racking and give a rate per kg or for the full lot."
+        },
+        {
+          "q": "Do you lift on weekends?",
+          "a": "Yes, with notice. Many warehouses prefer lifting on low activity days."
+        }
+      ],
+      "seo_title": "",
+      "seo_description": "",
+      "noindex": false,
+      "schema": "",
+      "structured_data": []
+    },
+    {
+      "name": "Construction and infrastructure",
+      "slug": "construction",
+      "text": "TMT and structural steel, shuttering, site cabins, cables.",
+      "intro": "Construction sites, infrastructure projects and contractors end up with TMT offcuts, structural steel, shuttering plates, scaffolding and cables. We lift from the site during the project and clear it at handover.",
+      "clusters": [
+        "Surat",
+        "Hazira",
+        "Bharuch",
+        "Dahej",
+        "Vapi",
+        "Valsad"
+      ],
+      "scrap": [
+        {
+          "item": "TMT and rebar offcuts",
+          "detail": "Bar bending yard offcuts and rejects",
+          "material": "ferrous-scrap"
+        },
+        {
+          "item": "Structural steel",
+          "detail": "Beams, channels, angles and sheds",
+          "material": "ferrous-scrap"
+        },
+        {
+          "item": "Shuttering and scaffolding",
+          "detail": "Old plates, props and pipes",
+          "material": "ferrous-scrap"
+        },
+        {
+          "item": "Cables and wiring",
+          "detail": "Copper and aluminium cable from site supply",
+          "material": "non-ferrous-scrap"
+        },
+        {
+          "item": "Site cabins and sheds",
+          "detail": "Porta cabins and temporary sheds, dismantled on site",
+          "material": "plant-dismantling"
+        }
+      ],
+      "notes": "Scrap that sits on site gets mixed with soil and concrete, which lowers the rate. A separate scrap corner and a lifting every few weeks keeps the value up.",
+      "faqs": [
+        {
+          "q": "Do you clear the site at project handover?",
+          "a": "Yes. We dismantle sheds and cabins, lift all the scrap and leave the area clean."
+        },
+        {
+          "q": "Do contractors get a GST bill?",
+          "a": "Yes. Every lifting is billed, so it fits your project accounts."
+        }
+      ],
+      "seo_title": "",
+      "seo_description": "",
+      "noindex": false,
+      "schema": "",
+      "structured_data": []
+    },
+    {
+      "name": "Diamond and jewellery units",
+      "slug": "diamond-jewellery",
+      "text": "Machines, electrical and IT scrap, office paper and records.",
+      "intro": "Diamond cutting and polishing units in Surat replace machines, electricals and IT equipment as they upgrade. We buy old machines, panels, cables, computers and office paper, and we never touch stones or precious metal.",
+      "clusters": [
+        "Varachha",
+        "Katargam",
+        "Mahidharpura",
+        "Khajod",
+        "Udhna"
+      ],
+      "scrap": [
+        {
+          "item": "Old cutting and polishing machines",
+          "detail": "Machines and frames, with motors sorted out",
+          "material": "plant-dismantling"
+        },
+        {
+          "item": "Motors, wiring and panels",
+          "detail": "Copper wound motors, wiring and old panels",
+          "material": "non-ferrous-scrap"
+        },
+        {
+          "item": "Computers and UPS",
+          "detail": "Computers, monitors, UPS units and batteries",
+          "material": "e-waste-battery-scrap"
+        },
+        {
+          "item": "Air conditioners",
+          "detail": "Old split and window AC units",
+          "material": "e-waste-battery-scrap"
+        },
+        {
+          "item": "Office paper and records",
+          "detail": "Files and records, shredded on request",
+          "material": "paper-scrap"
+        }
+      ],
+      "notes": "We buy machines, electricals and office scrap only. Stones, gold and silver are outside what we deal in.",
+      "faqs": [
+        {
+          "q": "Do you buy old laser machines?",
+          "a": "Yes, as electrical and machine scrap. Working machines may sell better to a dealer, and we tell you if that is the case."
+        },
+        {
+          "q": "Can you shred old records?",
+          "a": "Yes. Records can be shredded before they leave, on request."
+        }
+      ],
+      "seo_title": "",
+      "seo_description": "",
+      "noindex": false,
+      "schema": "",
+      "structured_data": []
+    },
+    {
+      "name": "Offices and IT parks",
+      "slug": "offices-it",
+      "text": "Computers, servers, UPS batteries, ACs and old furniture.",
+      "intro": "Offices, IT parks, banks, schools and hospitals collect old computers, servers, UPS batteries, ACs and furniture. We lift it in one visit and bill it, so your asset register can be closed.",
+      "clusters": [
+        "Surat",
+        "Bharuch",
+        "Ankleshwar",
+        "Vapi",
+        "Valsad",
+        "Navsari"
+      ],
+      "scrap": [
+        {
+          "item": "Computers and servers",
+          "detail": "Desktops, laptops, servers and networking gear",
+          "material": "e-waste-battery-scrap"
+        },
+        {
+          "item": "UPS and inverter batteries",
+          "detail": "Lead acid batteries from UPS and inverters",
+          "material": "e-waste-battery-scrap"
+        },
+        {
+          "item": "Air conditioners",
+          "detail": "Split and window AC units",
+          "material": "e-waste-battery-scrap"
+        },
+        {
+          "item": "Steel furniture and racks",
+          "detail": "Almirahs, racks and old steel furniture",
+          "material": "ferrous-scrap"
+        },
+        {
+          "item": "Paper and records",
+          "detail": "Office paper, files and records",
+          "material": "paper-scrap"
+        }
+      ],
+      "notes": "Under the E-Waste (Management) Rules, 2022, a company counted as a bulk consumer must hand its e-waste only to a registered producer, refurbisher or recycler. Waste batteries also have their own rules under the Battery Waste Management Rules, 2022. Tell us your compliance needs before the lifting so the paperwork matches. Data bearing items are handled as you instruct.",
+      "faqs": [
+        {
+          "q": "Do you remove hard disks before lifting?",
+          "a": "We can lift drives separately or leave them with you. Tell us your data policy and we follow it."
+        },
+        {
+          "q": "Do we get a bill for asset write off?",
+          "a": "Yes. Every lifting is billed with item and weight details."
+        }
+      ],
+      "seo_title": "",
+      "seo_description": "",
+      "noindex": false,
+      "schema": "",
+      "structured_data": []
     }
   ]
 }

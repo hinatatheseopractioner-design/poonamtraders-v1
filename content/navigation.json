@@ -5,13 +5,8 @@
       "link": "/materials/",
       "columns": [
         {
-          "heading": "For factories and plants",
+          "heading": "Metal scrap",
           "links": [
-            {
-              "label": "Regular scrap lifting",
-              "link": "/contact/#quote",
-              "auto": "none"
-            },
             {
               "label": "Ferrous scrap",
               "link": "/materials/ferrous-scrap/",
@@ -23,22 +18,22 @@
               "auto": "none"
             },
             {
-              "label": "Plant dismantling",
+              "label": "Plant and machinery dismantling",
               "link": "/plant-dismantling/",
               "auto": "none"
             }
           ]
         },
         {
-          "heading": "For warehouses and offices",
+          "heading": "Paper, plastic and e-waste",
           "links": [
             {
-              "label": "Corrugated and paper waste",
+              "label": "Paper and corrugated waste",
               "link": "/materials/paper-scrap/",
               "auto": "none"
             },
             {
-              "label": "Plastic and film",
+              "label": "Plastic scrap",
               "link": "/materials/plastic-scrap/",
               "auto": "none"
             },
@@ -50,25 +45,36 @@
           ]
         },
         {
-          "heading": "By industry",
+          "heading": "All materials",
           "links": [
             {
-              "label": "Textile and embroidery",
-              "link": "/industries/",
+              "label": "Everything we buy",
+              "link": "/materials/",
               "auto": "none"
             },
             {
-              "label": "Chemical and pharma",
-              "link": "/industries/",
+              "label": "Scrap rates today",
+              "link": "/scrap-rates/",
               "auto": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Industries",
+      "link": "/industries/",
+      "columns": [
+        {
+          "heading": "Industries we serve",
+          "links": [
+            {
+              "label": "",
+              "link": "",
+              "auto": "industries"
             },
             {
-              "label": "Engineering and fabrication",
-              "link": "/industries/",
-              "auto": "none"
-            },
-            {
-              "label": "Warehouses and logistics",
+              "label": "All industries",
               "link": "/industries/",
               "auto": "none"
             }
@@ -103,35 +109,9 @@
       ]
     },
     {
-      "label": "Company",
+      "label": "About us",
       "link": "/who-we-are/",
-      "columns": [
-        {
-          "heading": "Company",
-          "links": [
-            {
-              "label": "Who we are",
-              "link": "/who-we-are/",
-              "auto": "none"
-            },
-            {
-              "label": "Our story",
-              "link": "/who-we-are/#story",
-              "auto": "none"
-            },
-            {
-              "label": "Leadership",
-              "link": "/who-we-are/#leadership",
-              "auto": "none"
-            },
-            {
-              "label": "Contact",
-              "link": "/contact/",
-              "auto": "none"
-            }
-          ]
-        }
-      ]
+      "columns": []
     },
     {
       "label": "Blog",
@@ -146,7 +126,7 @@
   "footer_text": "Buying industrial scrap from factories, warehouses and project sites across South Gujarat.",
   "footer_columns": [
     {
-      "heading": "Solutions",
+      "heading": "What we buy",
       "links": [
         {
           "label": "",
@@ -156,43 +136,28 @@
       ]
     },
     {
-      "heading": "Company",
+      "heading": "Service areas",
       "links": [
         {
-          "label": "Who we are",
-          "link": "/who-we-are/",
-          "auto": "none"
-        },
-        {
-          "label": "Our story",
-          "link": "/who-we-are/#story",
-          "auto": "none"
-        },
-        {
-          "label": "Leadership",
-          "link": "/who-we-are/#leadership",
-          "auto": "none"
-        },
-        {
-          "label": "Industries",
-          "link": "/industries/",
-          "auto": "none"
-        },
-        {
-          "label": "Contact",
-          "link": "/contact/",
-          "auto": "none"
-        },
-        {
-          "label": "Brand assets",
-          "link": "/brand/",
-          "auto": "none"
+          "label": "",
+          "link": "",
+          "auto": "city_names"
         }
       ]
     },
     {
-      "heading": "Resources",
+      "heading": "Company",
       "links": [
+        {
+          "label": "About us",
+          "link": "/who-we-are/",
+          "auto": "none"
+        },
+        {
+          "label": "Industries we serve",
+          "link": "/industries/",
+          "auto": "none"
+        },
         {
           "label": "Scrap rates today",
           "link": "/scrap-rates/",
@@ -204,18 +169,13 @@
           "auto": "none"
         },
         {
-          "label": "",
-          "link": "",
-          "auto": "latest_posts"
-        },
-        {
-          "label": "Service areas",
-          "link": "/service-areas/",
+          "label": "Contact",
+          "link": "/contact/",
           "auto": "none"
         },
         {
-          "label": "Sitemap",
-          "link": "/sitemap.xml",
+          "label": "Brand assets",
+          "link": "/brand/",
           "auto": "none"
         }
       ]
