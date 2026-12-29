@@ -690,3 +690,27 @@ address svg{color:var(--or);margin-top:5px}
 .cp-card p{color:var(--mut);margin:0 0 1em}
 a.cp-card:hover{border-color:var(--or)}
 @media (max-width:860px){.cp-it{grid-template-columns:1fr;gap:28px}.cp-it.rev .cp-img{order:0}}
+
+/* Industry pages */
+a.ind{color:inherit}
+a.ind:hover{border-color:var(--or)}
+.ind .more{margin-top:auto}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ind-note{margin-top:24px;padding:18px 22px;border-left:4px solid var(--or2);background:var(--ort);border-radius:12px;color:var(--ink);font-size:.97rem}
+.chips2{list-style:none;padding:0;margin:14px 0 20px;display:flex;flex-wrap:wrap;gap:8px}
+.chips2 li{padding:7px 14px;border:1px solid var(--line2);border-radius:999px;background:#fff;font-weight:600;font-size:.92rem}
+
+/* Laptop widths: icon only call button so the 6 item menu fits without overflow */
+@media (min-width:1181px) and (max-width:1400px){
+ .hdr-call span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .hdr-call{padding:.85em;gap:0}
+ #nav>ul>li>a,#nav .dd-b{padding-left:9px;padding-right:9px}
+}
+@media (max-width:640px){
+ .ind-tab thead{display:none}
+ .ind-tab,.ind-tab tbody,.ind-tab tr,.ind-tab th,.ind-tab td{display:block;width:100%}
+ .ind-tab tr{padding:14px 18px;border-bottom:1px solid var(--line)}
+ .ind-tab tr:last-child{border-bottom:0}
+ .ind-tab th,.ind-tab td{padding:2px 0!important;border:0!important;text-align:left}
+ .ind-tab td:last-child{margin-top:6px;font-weight:700}
+}
