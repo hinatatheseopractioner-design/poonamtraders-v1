@@ -1,5 +1,6 @@
 ---
 title: "How to sell factory scrap: a checklist for stores and purchase teams"
+seo_title: "How to Sell Factory Scrap: A Checklist | Poonam Traders"
 description: "A step by step checklist to clear plant scrap faster and get a fair rate: segregation, quotes, weighment, documents and payment."
 date: "2026-12-05"
 category: "Guides"

@@ -1,5 +1,6 @@
 ---
 title: "Planning a plant closure or dismantling: what to expect"
+seo_title: "Plant Dismantling Guide: What to Expect | Poonam Traders"
 description: "How factory dismantling works in practice: site inspection, lot valuation, safety, timelines and clearing the site."
 date: "2026-11-28"
 category: "Guides"

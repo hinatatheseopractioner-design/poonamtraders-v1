@@ -1,5 +1,6 @@
 ---
 title: "GST, TDS and TCS on scrap sales: a guide for accounts teams"
+seo_title: "GST, TDS and TCS on Scrap Sales: A Guide | Poonam Traders"
 description: "GST rate on metal scrap, reverse charge, the 2% GST TDS on B2B metal scrap and income tax TCS, explained simply for companies selling scrap."
 date: "2026-12-20"
 category: "Compliance"
