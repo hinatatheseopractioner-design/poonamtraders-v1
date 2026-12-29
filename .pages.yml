@@ -11,6 +11,86 @@ actions:
     label: Rebuild site and refresh LME prices
     workflow: deploy.yml
 
+components:
+  structured_data:
+    type: block
+    list: true
+    blockKey: type
+    blocks:
+      - name: faq
+        label: "FAQ (FAQPage). Skipped on pages that already have an FAQ section"
+        fields:
+          - name: items
+            label: Questions
+            type: object
+            list: true
+            fields:
+              - { name: q, label: Question, type: string }
+              - { name: a, label: Answer, type: text }
+      - name: howto
+        label: "How to (HowTo)"
+        fields:
+          - { name: name, label: "Title (e.g. How to sell factory scrap)", type: string }
+          - { name: description, label: Description, type: text }
+          - { name: total_minutes, label: "Total time in minutes (optional)", type: number }
+          - { name: image, label: "Image (optional)", type: image }
+          - name: steps
+            label: Steps
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Step title, type: string }
+              - { name: text, label: What to do, type: text }
+      - name: service
+        label: "Service"
+        fields:
+          - { name: name, label: "Service name (e.g. Copper scrap buying in Vapi)", type: string }
+          - { name: service_type, label: "Service type (e.g. Industrial scrap buying)", type: string }
+          - { name: description, label: Description, type: text }
+          - { name: areas, label: "Areas served (cities or GIDC estates)", type: string, list: true }
+      - name: article
+        label: "Article"
+        fields:
+          - name: article_type
+            label: Type
+            type: select
+            options:
+              values: [Article, BlogPosting, NewsArticle]
+          - { name: headline, label: Headline, type: string }
+          - { name: description, label: Description, type: text }
+          - { name: image, label: Image, type: image }
+          - { name: author, label: "Author name (empty = Poonam Traders)", type: string }
+          - { name: date_published, label: Published, type: date }
+          - { name: date_modified, label: "Last updated", type: date }
+      - name: video
+        label: "Video (VideoObject)"
+        fields:
+          - { name: name, label: Video title, type: string }
+          - { name: description, label: Description, type: text }
+          - { name: thumbnail, label: Thumbnail image, type: image }
+          - { name: upload_date, label: Upload date, type: date }
+          - { name: embed_url, label: "Embed URL (e.g. https://www.youtube.com/embed/ID)", type: string }
+          - { name: content_url, label: "Video file URL (optional)", type: string }
+          - { name: duration_seconds, label: "Length in seconds", type: number }
+      - name: webpage
+        label: "Page type (WebPage, AboutPage, ContactPage...)"
+        fields:
+          - name: page_type
+            label: Page type
+            type: select
+            options:
+              values: [WebPage, AboutPage, ContactPage, CollectionPage, ItemPage, FAQPage]
+          - { name: name, label: Name, type: string }
+          - { name: description, label: Description, type: text }
+      - name: custom
+        label: "Custom JSON-LD (any schema.org type)"
+        fields:
+          - name: json
+            label: JSON-LD code
+            type: code
+            options:
+              format: json
+
 content:
   # ---------- Blog ----------
   - name: posts
@@ -58,6 +138,9 @@ content:
         type: code
         options:
           format: json
+      - name: structured_data
+        label: "Schema builder: pick a type and fill the form (no code needed)"
+        component: structured_data
       - name: body
         label: Article
         type: rich-text
@@ -157,6 +240,9 @@ content:
             type: code
             options:
               format: json
+          - name: structured_data
+            label: "Schema builder: pick a type and fill the form (no code needed)"
+            component: structured_data
       - name: materials
         label: "What we buy (materials hub)"
         type: object
@@ -172,6 +258,9 @@ content:
             type: code
             options:
               format: json
+          - name: structured_data
+            label: "Schema builder: pick a type and fill the form (no code needed)"
+            component: structured_data
       - name: scrap_rates
         label: "Scrap rates"
         type: object
@@ -187,6 +276,9 @@ content:
             type: code
             options:
               format: json
+          - name: structured_data
+            label: "Schema builder: pick a type and fill the form (no code needed)"
+            component: structured_data
       - name: service_areas
         label: "Service areas hub"
         type: object
@@ -202,6 +294,9 @@ content:
             type: code
             options:
               format: json
+          - name: structured_data
+            label: "Schema builder: pick a type and fill the form (no code needed)"
+            component: structured_data
       - name: industries
         label: "Industries"
         type: object
@@ -217,6 +312,9 @@ content:
             type: code
             options:
               format: json
+          - name: structured_data
+            label: "Schema builder: pick a type and fill the form (no code needed)"
+            component: structured_data
       - name: who_we_are
         label: "Who we are"
         type: object
@@ -232,6 +330,9 @@ content:
             type: code
             options:
               format: json
+          - name: structured_data
+            label: "Schema builder: pick a type and fill the form (no code needed)"
+            component: structured_data
       - name: contact
         label: "Contact"
         type: object
@@ -247,6 +348,9 @@ content:
             type: code
             options:
               format: json
+          - name: structured_data
+            label: "Schema builder: pick a type and fill the form (no code needed)"
+            component: structured_data
       - name: blog
         label: "Blog home"
         type: object
@@ -262,6 +366,9 @@ content:
             type: code
             options:
               format: json
+          - name: structured_data
+            label: "Schema builder: pick a type and fill the form (no code needed)"
+            component: structured_data
       - name: brand
         label: "Brand assets"
         type: object
@@ -277,6 +384,182 @@ content:
             type: code
             options:
               format: json
+          - name: structured_data
+            label: "Schema builder: pick a type and fill the form (no code needed)"
+            component: structured_data
+
+  # ---------- Page builder ----------
+  - name: custom_pages
+    label: Custom pages (page builder)
+    type: collection
+    path: content/custom-pages
+    format: json
+    filename: "{primary}.json"
+    view:
+      primary: slug
+      fields: [title, slug, draft]
+    fields:
+      - { name: title, label: "Page title (the H1)", type: string, required: true }
+      - { name: slug, label: "URL (small letters and dashes, e.g. scrap-buyer-hazira gives /scrap-buyer-hazira/)", type: string, required: true }
+      - { name: intro, label: Text under the title, type: text }
+      - { name: hero_image, label: "Image next to the title (optional)", type: image }
+      - { name: menu_label, label: "Short name for menus (optional)", type: string }
+      - { name: draft, label: "Draft (not published)", type: boolean }
+      - name: sections
+        label: "Sections (add, reorder or remove)"
+        type: block
+        list: true
+        blockKey: type
+        blocks:
+          - name: text
+            label: Text
+            fields:
+              - { name: heading, label: Heading, type: string }
+              - { name: body, label: Text, type: rich-text }
+          - name: image_text
+            label: Image and text
+            fields:
+              - { name: heading, label: Heading, type: string }
+              - { name: body, label: Text, type: rich-text }
+              - { name: image, label: Image, type: image }
+              - { name: image_alt, label: "Image description (alt text)", type: string }
+              - name: image_side
+                label: Image side
+                type: select
+                options:
+                  values: [left, right]
+              - { name: button_text, label: "Button text (optional)", type: string }
+              - { name: button_link, label: "Button link (e.g. /contact/#quote)", type: string }
+          - name: cards
+            label: Cards
+            fields:
+              - { name: heading, label: Heading, type: string }
+              - { name: intro, label: Intro, type: text }
+              - name: items
+                label: Cards
+                type: object
+                list: true
+                fields:
+                  - { name: title, label: Title, type: string }
+                  - { name: text, label: Text, type: text }
+                  - { name: link, label: "Link (optional)", type: string }
+          - name: steps
+            label: Numbered steps
+            fields:
+              - { name: heading, label: Heading, type: string }
+              - name: items
+                label: Steps
+                type: object
+                list: true
+                fields:
+                  - { name: title, label: Title, type: string }
+                  - { name: text, label: Text, type: text }
+          - name: faq
+            label: "FAQ (adds FAQ schema automatically)"
+            fields:
+              - { name: heading, label: Heading, type: string }
+              - name: items
+                label: Questions
+                type: object
+                list: true
+                fields:
+                  - { name: q, label: Question, type: string }
+                  - { name: a, label: Answer, type: text }
+          - name: materials
+            label: Materials we buy (cards)
+            fields:
+              - { name: heading, label: Heading, type: string }
+          - name: areas
+            label: Service areas map
+            fields:
+              - { name: note, label: "Nothing to fill, shows the map and city links", type: string }
+          - name: quote_form
+            label: Quote form
+            fields:
+              - { name: heading, label: Form heading, type: string }
+          - name: cta
+            label: Green call to action band
+            fields:
+              - { name: heading, label: Heading, type: string }
+              - { name: text, label: Text, type: text }
+              - { name: button_text, label: Button text, type: string }
+              - { name: button_link, label: Button link, type: string }
+          - name: html
+            label: Custom HTML (advanced)
+            fields:
+              - name: html
+                label: HTML
+                type: code
+                options:
+                  format: html
+      - { name: seo_title, label: "SEO title (empty = page title)", type: string }
+      - { name: seo_description, label: "Meta description (empty = intro text)", type: text }
+      - { name: og_image, label: "Social share image (optional)", type: image }
+      - { name: noindex, label: "Hide from Google (noindex)", type: boolean }
+      - { name: structured_data, label: "Schema builder: pick a type and fill the form (no code needed)", component: structured_data }
+      - name: schema
+        label: "Custom schema code (JSON-LD, optional)"
+        type: code
+        options:
+          format: json
+
+  # ---------- Menus ----------
+  - name: navigation
+    label: Menu and footer
+    type: file
+    path: content/navigation.json
+    fields:
+      - name: header_menu
+        label: "Header menu (items with columns become dropdowns)"
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Menu text, type: string }
+          - { name: link, label: "Link (e.g. /scrap-rates/)", type: string }
+          - name: columns
+            label: Dropdown columns (optional)
+            type: object
+            list: true
+            fields:
+              - { name: heading, label: Column heading, type: string }
+              - name: links
+                label: Links
+                type: object
+                list: true
+                fields:
+                  - { name: label, label: Text, type: string }
+                  - { name: link, label: Link, type: string }
+                  - name: auto
+                    label: "Or an automatic list (fills itself)"
+                    type: select
+                    options:
+                      values: [none, cities, materials, latest_posts, custom_pages]
+      - name: header_button
+        label: Header button
+        type: object
+        fields:
+          - { name: label, label: Button text, type: string }
+          - { name: link, label: Button link, type: string }
+      - { name: footer_text, label: Footer text under the logo, type: text }
+      - name: footer_columns
+        label: Footer columns
+        type: object
+        list: true
+        fields:
+          - { name: heading, label: Column heading, type: string }
+          - name: links
+            label: Links
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Text, type: string }
+              - { name: link, label: Link, type: string }
+              - name: auto
+                label: "Or an automatic list (fills itself)"
+                type: select
+                options:
+                  values: [none, cities, materials, latest_posts, custom_pages]
+      - { name: copyright, label: Copyright line, type: string }
 
   # ---------- Pages ----------
   - name: home
@@ -378,6 +661,9 @@ content:
             type: code
             options:
               format: json
+          - name: structured_data
+            label: "Schema builder: pick a type and fill the form (no code needed)"
+            component: structured_data
 
   - name: locations
     label: City pages
@@ -402,6 +688,9 @@ content:
             type: code
             options:
               format: json
+          - name: structured_data
+            label: "Schema builder: pick a type and fill the form (no code needed)"
+            component: structured_data
 
   - name: industries
     label: Industries
