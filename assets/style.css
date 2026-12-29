@@ -115,7 +115,7 @@ svg{width:1em;height:1em;flex:none}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* sections */
-.sec{padding:104px 0}
+.sec{padding:clamp(56px,6vw,80px) 0}
 .sec.tint,.sec.soft,.sec.alt{background:var(--ort)}
 .sec.dark,.sec.dk{background:var(--dk);color:#d5dadf}
 .sec.dark h2,.sec.dark h3,.sec.dk h2{color:#fff}
@@ -714,3 +714,19 @@ a.ind:hover{border-color:var(--or)}
  .ind-tab th,.ind-tab td{padding:2px 0!important;border:0!important;text-align:left}
  .ind-tab td:last-child{margin-top:6px;font-weight:700}
 }
+
+/* Spacing: two sections with the same background read as one block, so the second one drops its top padding */
+.sec:not(.tint):not(.soft):not(.alt):not(.dark):not(.dk):not(.dots)+.sec:not(.tint):not(.soft):not(.alt):not(.dark):not(.dk):not(.dots),
+.sec.soft+.sec.soft,.sec.tint+.sec.tint,.sec.soft+.sec.tint,.sec.tint+.sec.soft,
+.sec.dark+.sec.dark{padding-top:0}
+
+.ind-main{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:40px;align-items:start}
+.ind-side{position:sticky;top:96px;padding:28px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.ind-side p{color:var(--mut);margin:0}
+.ind-side hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.ind-side .ticks{margin:0 0 22px}
+.ind-side .btn{width:100%}
+.ind-links{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.ind-links a{display:block;padding:14px 18px;border:1px solid var(--line);border-radius:14px;text-decoration:none;font-weight:600;background:#fff}
+.ind-links a:hover{border-color:var(--or)}
+@media (max-width:960px){.ind-main{grid-template-columns:1fr}.ind-side{position:static}}
