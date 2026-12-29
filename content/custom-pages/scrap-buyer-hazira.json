@@ -1,0 +1,35 @@
+{
+  "title": "Scrap buyer in Hazira",
+  "slug": "scrap-buyer-hazira",
+  "intro": "Industrial scrap lifting for steel, power and port units in Hazira, Surat. GST bill, weighbridge weight and bank payment.",
+  "hero_image": "",
+  "menu_label": "Hazira",
+  "draft": true,
+  "sections": [
+    {
+      "type": "text",
+      "heading": "Scrap we lift in Hazira",
+      "body": "<p>Example section. Edit or delete it, and add more sections with the + button.</p>"
+    },
+    {
+      "type": "faq",
+      "heading": "Hazira questions",
+      "items": [
+        {
+          "q": "Do you lift scrap in Hazira?",
+          "a": "Yes. Share the material and plant location and we come back with a rate and a lifting date."
+        }
+      ]
+    },
+    {
+      "type": "quote_form",
+      "heading": "Get a quote for your Hazira plant"
+    }
+  ],
+  "seo_title": "",
+  "seo_description": "",
+  "og_image": "",
+  "noindex": false,
+  "structured_data": [],
+  "schema": ""
+}
