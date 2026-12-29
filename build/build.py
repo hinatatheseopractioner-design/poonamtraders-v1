@@ -4,7 +4,7 @@ import os, re, json, html, shutil, urllib.parse
 import datetime, hashlib
 from images import variants
 from data import (C, px, REGION, BIZ, PROMISES, STEPS, MATERIALS, MAT, INDUSTRIES, LOCATIONS, HOME, HOME_FAQ,
-                  RATES_UPDATED, RATES_SAMPLE, RATES, LEADERS, VALUES, STORY, MVG, PILLARS, POSTS, MARKET, ROOT, PAGESEO)
+                  RATES_UPDATED, RATES_SAMPLE, RATES, LEADERS, VALUES, STORY, MVG, PILLARS, POSTS, MARKET, ROOT, PAGESEO, NAV, CUSTOM_PAGES)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "_site")
@@ -144,6 +144,7 @@ for _k, _path in PAGE_KEYS.items():
 for _m in MATERIALS: OVR[_m["slug"] + ".html"] = _m.get("seo") or {}
 for _l in LOCATIONS: OVR[f"industrial-scrap-buyer-{_l['slug']}.html"] = _l.get("seo") or {}
 for _b in POSTS: OVR[f"blog/{_b['slug']}.html"] = _b.get("seo") or {}
+for _p in CUSTOM_PAGES: OVR[_p["slug"] + ".html"] = {k: _p.get(k) for k in ("seo_title", "seo_description", "og_image", "noindex", "schema", "structured_data")}
 CUR = {"path": ""}
 
 def custom_schema(raw, where):
@@ -161,6 +162,76 @@ def custom_schema(raw, where):
         blocks.extend(obj if isinstance(obj, list) else [obj])
     return "".join('\n<script type="application/ld+json">' + json.dumps(b, ensure_ascii=False).replace("</", "<\\/") + "</script>" for b in blocks if isinstance(b, dict))
 
+def _t(x): return (str(x).strip() if x is not None else "")
+def _iso_minutes(m):
+    try:
+        m = int(float(m)); return f"PT{m // 60}H{m % 60}M" if m >= 60 else f"PT{m}M"
+    except (TypeError, ValueError): return ""
+def _abs(u):
+    u = _t(u)
+    if not u: return ""
+    return u if u.startswith("http") else D + "/" + u.lstrip("/")
+
+def builder_schema(blocks, url, where, existing=""):
+    """Schema builder (Pages CMS): turns form blocks into JSON-LD. Incomplete blocks are skipped with a warning."""
+    out = []
+    for b in blocks or []:
+        t = _t(b.get("type"))
+        o = None
+        if t == "faq":
+            qs = [(_t(x.get("q")), _t(x.get("a"))) for x in b.get("items") or [] if _t(x.get("q")) and _t(x.get("a"))]
+            if '"FAQPage"' in existing:
+                print(f"WARNING: {where} already has FAQ schema from its FAQ section, schema builder FAQ skipped")
+            elif qs:
+                o = faq_ld(qs)
+        elif t == "howto":
+            steps = [x for x in b.get("steps") or [] if _t(x.get("text"))]
+            if _t(b.get("name")) and steps:
+                o = {"@type": "HowTo", "name": _t(b["name"]), "description": _t(b.get("description")),
+                     "step": [{"@type": "HowToStep", "position": i + 1, "name": _t(x.get("name")) or f"Step {i + 1}", "text": _t(x.get("text"))} for i, x in enumerate(steps)]}
+                if _iso_minutes(b.get("total_minutes")): o["totalTime"] = _iso_minutes(b.get("total_minutes"))
+                if _abs(b.get("image")): o["image"] = _abs(b.get("image"))
+        elif t == "service":
+            if _t(b.get("name")):
+                o = {"@type": "Service", "name": _t(b["name"]), "serviceType": _t(b.get("service_type")) or _t(b["name"]),
+                     "description": _t(b.get("description")), "provider": {"@id": BIZ_ID}, "url": url,
+                     "areaServed": [{"@type": "City", "name": _t(a)} for a in (b.get("areas") or []) if _t(a)] or [{"@type": "State", "name": "Gujarat"}]}
+        elif t == "article":
+            if _t(b.get("headline")):
+                o = {"@type": _t(b.get("article_type")) or "Article", "headline": _t(b["headline"]), "description": _t(b.get("description")),
+                     "mainEntityOfPage": url, "publisher": {"@id": BIZ_ID},
+                     "author": {"@type": "Person", "name": _t(b["author"])} if _t(b.get("author")) else {"@id": BIZ_ID}}
+                if _abs(b.get("image")): o["image"] = _abs(b.get("image"))
+                if _t(b.get("date_published")): o["datePublished"] = _t(b.get("date_published"))[:10]
+                if _t(b.get("date_modified")): o["dateModified"] = _t(b.get("date_modified"))[:10]
+        elif t == "video":
+            if _t(b.get("name")) and _abs(b.get("thumbnail")) and _t(b.get("upload_date")):
+                o = {"@type": "VideoObject", "name": _t(b["name"]), "description": _t(b.get("description")) or _t(b["name"]),
+                     "thumbnailUrl": _abs(b["thumbnail"]), "uploadDate": _t(b["upload_date"])[:10]}
+                if _t(b.get("embed_url")): o["embedUrl"] = _t(b["embed_url"])
+                if _t(b.get("content_url")): o["contentUrl"] = _t(b["content_url"])
+                if _t(b.get("duration_seconds")):
+                    try:
+                        sec = int(float(b["duration_seconds"])); o["duration"] = f"PT{sec // 60}M{sec % 60}S"
+                    except ValueError: pass
+            else:
+                print(f"WARNING: video schema on {where} needs a name, thumbnail and upload date, skipped")
+        elif t == "webpage":
+            o = {"@type": _t(b.get("page_type")) or "WebPage", "name": _t(b.get("name")), "description": _t(b.get("description")), "url": url}
+            o = {k: v for k, v in o.items() if v}
+        elif t == "custom":
+            out.append(("raw", b.get("json")))
+            continue
+        if o: out.append(("obj", o))
+    html_out = ""
+    for kind, v in out:
+        if kind == "raw":
+            html_out += custom_schema(v, where)
+        else:
+            v = {"@context": "https://schema.org", **v}
+            html_out += '\n<script type="application/ld+json">' + json.dumps(v, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+    return html_out
+
 def head(path, title, desc, schema, root="", og_img=None, og_type="website"):
     CUR["path"] = path
     o = OVR.get(path) or {}
@@ -168,8 +239,8 @@ def head(path, title, desc, schema, root="", og_img=None, og_type="website"):
     desc = (o.get("seo_description") or "").strip() or desc
     if o.get("og_image"): og_img = abs_img(o["og_image"])
     robots = "noindex, follow" if o.get("noindex") else "index, follow, max-image-preview:large"
-    schema = schema + custom_schema(o.get("schema"), path)
     url = D + "/" + ("" if path == "index.html" else path)
+    schema = schema + builder_schema(o.get("structured_data"), url, path, schema) + custom_schema(o.get("schema"), path)
     ogi = og_img or D + "/assets/og-image.png"
     return f'''<!DOCTYPE html>
 <html lang="en-IN">
@@ -223,22 +294,58 @@ TAB_I = {
  "rate": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 4h10M7 9h10M7 4c4 0 6 2 6 5s-2 5-6 5l7 6"/></svg>',
  "area": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
 }
+# ---------- menus (Pages CMS: Menu and footer, content/navigation.json) ----------
+def nav_links(links):
+    """Expand a list of {label, link, auto} rows; auto rows become dynamic lists."""
+    out = []
+    for x in links or []:
+        kind = (x.get("auto") or "").strip()
+        if kind == "cities":
+            out += [(f"Scrap buyer in {l['city']}", f"industrial-scrap-buyer-{l['slug']}.html") for l in LOCATIONS]
+        elif kind == "materials":
+            out += [(m["name"], f"{m['slug']}.html") for m in MATERIALS if not (m["slug"] == "plant-dismantling" and not BIZ["dismantling"])]
+        elif kind == "latest_posts":
+            out += [(b["title"].split(":")[0], f"blog/{b['slug']}.html") for b in POSTS[:3]]
+        elif kind == "custom_pages":
+            out += [(cp.get("menu_label") or cp.get("title") or cp["slug"], f"/{cp['slug']}/") for cp in CUSTOM_PAGES]
+        elif x.get("label") and x.get("link"):
+            out.append((x["label"], x["link"]))
+    return out
+
+def href(root, u):
+    return u if u.startswith(("/", "http:", "https:", "tel:", "mailto:", "#")) else root + u
+
+def _is_current(link):
+    if ROUTES is None or not CUR["path"]: return False
+    here = ROUTES.get(CUR["path"], "")
+    link = link.split("#")[0]
+    if link.endswith(".html"): link = ROUTES.get(link, link)
+    return bool(link) and (here == link or (link != "/" and here.startswith(link)))
+
 def header(root="", cur=""):
-    def dd(label, cols, key, hub):
-        inner = "".join(f'<div class="mm-col"><h4>{h}</h4><ul>{"".join(f"<li><a href={chr(34)}{root}{u}{chr(34)}>{n}</a></li>" for n, u in items)}</ul></div>' for h, items in cols)
-        on = ' aria-current="page"' if cur == key else ""
-        return f'<li class="dd"><a class="dd-a" href="{root}{hub}"{on}>{label}</a><button type="button" class="dd-b" aria-expanded="false" aria-label="Show {label} links"><i aria-hidden="true"></i></button><div class="mm">{inner}</div></li>'
-    areas = [("Service areas", [(f"Scrap buyer in {l['city']}", f"industrial-scrap-buyer-{l['slug']}.html") for l in LOCATIONS] + [("All service areas", "service-areas.html")])]
-    company = [("Company", [("Who we are", "who-we-are.html"), ("Our story", "who-we-are.html#story"), ("Leadership", "who-we-are.html#leadership"), ("Contact", "contact.html")])]
-    sol = SOLUTIONS + [("Promo", [])]
-    sol_html = dd("What we buy", SOLUTIONS, "Materials", "materials.html")
-    simple = lambda n, u: f'<li><a href="{root}{u}"{" aria-current=\"page\"" if n == cur else ""}>{n}</a></li>'
+    global ROUTES
+    if ROUTES is None: ROUTES = build_routes()
+    items = NAV.get("header_menu") or []
+    lis = []
+    for it in items:
+        label, link = E(it.get("label", "")), it.get("link", "")
+        cols = [c for c in (it.get("columns") or []) if nav_links(c.get("links"))]
+        sub = [u for c in cols for _, u in nav_links(c.get("links"))]
+        here = ROUTES.get(CUR["path"], "")
+        on = ' aria-current="page"' if _is_current(link) or any((ROUTES.get(u, u).split("#")[0] == here) for u in sub if "#" not in u) else ""
+        if cols:
+            inner = "".join(f'<div class="mm-col"><h4>{E(c.get("heading", ""))}</h4><ul>' + "".join(f'<li><a href="{href(root, u)}">{E(n)}</a></li>' for n, u in nav_links(c.get("links"))) + "</ul></div>" for c in cols)
+            lis.append(f'<li class="dd"><a class="dd-a" href="{href(root, link)}"{on}>{label}</a><button type="button" class="dd-b" aria-expanded="false" aria-label="Show {label} links"><i aria-hidden="true"></i></button><div class="mm">{inner}</div></li>')
+        else:
+            lis.append(f'<li><a href="{href(root, link)}"{on}>{label}</a></li>')
+    btn = NAV.get("header_button") or {}
+    bl, bu = E(btn.get("label") or "Sell scrap"), btn.get("link") or "contact.html#quote"
     return f'''<header class="hdr"><div class="wrap">
 {logo(root)}
-<nav id="nav" aria-label="Main"><ul>{sol_html}{simple("Scrap rates", "scrap-rates.html")}{dd("Service areas", areas, "Service areas", "service-areas.html")}{dd("Company", company, "Who we are", "who-we-are.html")}{simple("Blog", "blog.html")}</ul>
-<div class="nav-cta"><a class="btn ghost" href="tel:{TEL}">{I["phone"]} {PH}</a><a class="btn red" href="{root}contact.html#quote">Sell scrap</a></div></nav>
+<nav id="nav" aria-label="Main"><ul>{"".join(lis)}</ul>
+<div class="nav-cta"><a class="btn ghost" href="tel:{TEL}">{I["phone"]} {PH}</a><a class="btn red" href="{href(root, bu)}">{bl}</a></div></nav>
 <a class="btn ghost hdr-call" href="tel:{TEL}">{I["phone"]}<span>{PH}</span></a>
-<a class="btn red hdr-q" href="{root}contact.html#quote">Sell scrap</a>
+<a class="btn red hdr-q" href="{href(root, bu)}">{bl}</a>
 <button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
 </div>
 </header>
@@ -273,23 +380,18 @@ def cta(root=""):
 '''
 
 def footer(root=""):
-    sol = "".join(f'<li><a href="{root}{m["slug"]}.html">{m["name"]}</a></li>' for m in MATERIALS)
-    comp = "".join(f'<li><a href="{root}{u}">{n}</a></li>' for n, u in [("Who we are", "who-we-are.html"), ("Our story", "who-we-are.html#story"), ("Leadership", "who-we-are.html#leadership"), ("Industries", "industries.html"), ("Contact", "contact.html"), ("Brand assets", "brand.html")])
-    res = "".join(f'<li><a href="{root}{u}">{n}</a></li>' for n, u in [("Scrap rates today", "scrap-rates.html"), ("Blog", "blog.html")] + [(b["title"].split(":")[0], f"blog/{b['slug']}.html") for b in POSTS[:3]] + [("Service areas", "service-areas.html"), ("Sitemap", "sitemap.xml")])
-    pop = ["industrial scrap buyer Surat", "scrap buyer Sachin GIDC", "scrap buyer Pandesara", "HMS scrap rate today", "copper scrap rate Surat", "SS 304 scrap buyer", "corrugated box waste buyer",
-           "HDPE drum scrap buyer", "e-waste buyer Surat", "factory dismantling Gujarat", "scrap buyer Vapi GIDC", "scrap buyer Ankleshwar", "scrap buyer Dahej", "MS turnings buyer"]
-    poptags = "".join(f'<a href="{root}{"scrap-rates.html" if "rate" in t else "contact.html#quote"}">{t}</a>' for t in pop)
-    cities = "".join(f'<a href="{root}industrial-scrap-buyer-{l["slug"]}.html">{l["city"]}</a>' for l in LOCATIONS)
+    cols = NAV.get("footer_columns") or []
+    colhtml = "".join(f'<div><h3>{E(c.get("heading", ""))}</h3><ul>' + "".join(f'<li><a href="{href(root, u)}">{E(n)}</a></li>' for n, u in nav_links(c.get("links"))) + "</ul></div>" for c in cols)
     gst = f'<li>GSTIN {BIZ["gst"]}</li>' if BIZ["gst"] else ""
+    ftext = E(NAV.get("footer_text") or f"Buying industrial scrap from factories, warehouses and project sites across {REGION}.")
+    copy = E(NAV.get("copyright") or "© 2026 Poonam Traders, Surat. All rights reserved.")
     return f'''</main>
 <footer class="ftr"><div class="wrap f-top">
-<div class="f-brand">{logo(root)}<p>Buying industrial scrap from factories, warehouses and project sites across {REGION}.</p>
+<div class="f-brand">{logo(root)}<p>{ftext}</p>
 <h3>Talk to us</h3><ul class="f-c"><li><a href="tel:{TEL}">{PH}</a></li><li>{C["hours_text"]}</li><li>{C["street"]}, Surat, Gujarat {C["postcode"]}</li>{gst}<li><a href="{MAPS}" target="_blank" rel="noopener">Open in Google Maps</a></li></ul></div>
-<div><h3>Solutions</h3><ul>{sol}</ul></div>
-<div><h3>Company</h3><ul>{comp}</ul></div>
-<div><h3>Resources</h3><ul>{res}</ul></div>
+{colhtml}
 </div>
-<div class="wrap f-bot"><span>© 2026 Poonam Traders, Surat. All rights reserved.</span></div>
+<div class="wrap f-bot"><span>{copy}</span></div>
 </footer>
 <a class="fwa" href="{wa()}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">{I["wa"]}<span>Chat with us</span></a>
 
@@ -356,7 +458,13 @@ def build_routes():
         r[f"industrial-scrap-buyer-{l['slug']}.html"] = f"/service-areas/{l['slug']}/"
     for b in POSTS:
         r[f"blog/{b['slug']}.html"] = f"/blog/{b['slug']}/"
+    for cp in CUSTOM_PAGES:
+        k, u = cp["slug"] + ".html", f"/{cp['slug']}/"
+        if k in r or u in r.values() or cp["slug"] in RESERVED:
+            print(f"WARNING: custom page URL /{cp['slug']}/ is already used by the site, page skipped"); cp["skip"] = True; continue
+        r[k] = u
     return r
+RESERVED = {"assets", "blog", "materials", "service-areas", "scrap-rates", "industries", "who-we-are", "contact", "brand", "plant-dismantling", "sitemap", "robots", "404", "index"}
 ROUTES = None
 SKIP = ("http:", "https:", "tel:", "mailto:", "#", "data:", "//", "javascript:")
 def clean_href(val, base):
@@ -890,6 +998,63 @@ def contact_page():
 ''' + map_block() + footer()
     write("contact.html", s); page("contact.html", "0.8")
 
+# ---------- page builder (Pages CMS: Custom pages) ----------
+def _btn(t, u, cls="btn red"):
+    return f'<a class="{cls}" href="{E(u)}">{E(t)} {I["arrow"]}</a>' if _t(t) and _t(u) else ""
+
+def section_html(b, where):
+    t = _t(b.get("type")); h = E(_t(b.get("heading")))
+    h2 = f"<h2>{h}</h2>" if h else ""
+    if t == "text":
+        return f'<section class="sec"><div class="wrap narrow prose">{h2}{b.get("body") or ""}</div></section>'
+    if t == "image_text":
+        pic = img(b["image"], _t(b.get("image_alt")) or _t(b.get("heading")), "", 900, 640, sizes="(min-width: 1000px) 50vw, 100vw") if _t(b.get("image")) else ""
+        rev = " rev" if _t(b.get("image_side")) == "right" else ""
+        return (f'<section class="sec"><div class="wrap cp-it{rev}"><div class="cp-img">{pic}</div>'
+                f'<div class="prose">{h2}{b.get("body") or ""}{_btn(b.get("button_text"), b.get("button_link"))}</div></div></section>')
+    if t == "cards":
+        cards = "".join(
+            (f'<a class="cp-card" href="{E(_t(x.get("link")))}">' if _t(x.get("link")) else '<div class="cp-card">')
+            + f'<h3>{E(_t(x.get("title")))}</h3><p>{E(_t(x.get("text")))}</p>'
+            + (f'<span class="more">Learn more {I["arrow"]}</span></a>' if _t(x.get("link")) else "</div>")
+            for x in b.get("items") or [] if _t(x.get("title")))
+        intro = f'<p class="lead">{E(_t(b.get("intro")))}</p>' if _t(b.get("intro")) else ""
+        return f'<section class="sec soft"><div class="wrap">{h2}{intro}<div class="cp-cards">{cards}</div></div></section>'
+    if t == "steps":
+        li = "".join(f'<li><span class="sn">{i + 1:02d}</span><h3>{E(_t(x.get("title")))}</h3><p>{E(_t(x.get("text")))}</p></li>' for i, x in enumerate(b.get("items") or []) if _t(x.get("title")))
+        return f'<section class="sec"><div class="wrap">{h2}<ol class="steps">{li}</ol></div></section>'
+    if t == "faq":
+        qs = [(E(_t(x.get("q"))), E(_t(x.get("a")))) for x in b.get("items") or [] if _t(x.get("q")) and _t(x.get("a"))]
+        return f'<section class="sec"><div class="wrap narrow">{faq_block(qs, h or "Frequently asked questions")}</div></section>' if qs else ""
+    if t == "materials":
+        return f'<section class="sec"><div class="wrap">{h2 or "<h2>Scrap we buy</h2>"}<div class="mgrid">{mat_cards()}</div></div></section>'
+    if t == "areas":
+        return map_block()
+    if t == "quote_form":
+        return f'<section class="sec soft"><div class="wrap narrow">{quote_form(title=_t(b.get("heading")) or "Request a bulk scrap quote")}</div></section>'
+    if t == "cta":
+        return (f'<section class="cta"><div class="wrap"><div>{h2 or "<h2>Have scrap piling up at your plant?</h2>"}<p>{E(_t(b.get("text")))}</p></div>'
+                f'<div class="cta-b">{_btn(_t(b.get("button_text")) or "Get a quote", _t(b.get("button_link")) or "/contact/#quote")}</div></div></section>')
+    if t == "html":
+        return b.get("html") or ""
+    print(f"WARNING: unknown section type '{t}' on {where}, skipped")
+    return ""
+
+def custom_page(cp):
+    if cp.get("skip"): return
+    path = cp["slug"] + ".html"
+    title = _t(cp.get("title")) or cp["slug"].replace("-", " ").title()
+    intro = _t(cp.get("intro"))
+    secs = cp.get("sections") or []
+    faqs = [(_t(x.get("q")), _t(x.get("a"))) for b in secs if _t(b.get("type")) == "faq" for x in b.get("items") or [] if _t(x.get("q")) and _t(x.get("a"))]
+    auto = [crumbs_ld([("Home", ""), (title, path)])] + ([faq_ld(faqs)] if faqs else [])
+    desc = _t(cp.get("seo_description")) or (intro[:150].rsplit(" ", 1)[0] if len(intro) > 150 else intro) or title
+    s = head(path, fit([title + B, title], 60), desc, ld(*auto), og_img=abs_img(cp["hero_image"]) if _t(cp.get("hero_image")) else None) + header("", "") + phero(
+        [("Home", "index.html"), (title, "")], E(title), E(intro), photo=_t(cp.get("hero_image")) or None)
+    body = "".join(section_html(b, path) for b in secs)
+    if not any(_t(b.get("type")) == "cta" for b in secs): body += cta()
+    write(path, s + body + footer()); page(path, "0.7")
+
 def extras():
     global ROUTES
     if ROUTES is None: ROUTES = build_routes()
@@ -911,7 +1076,9 @@ if __name__ == "__main__":
     for l in LOCATIONS: location_page(l)
     rates_page(); blog_hub()
     for b in POSTS: blog_post(b)
-    who_page(); contact_page(); brand_page(); extras()
+    who_page(); contact_page(); brand_page()
+    for cp in CUSTOM_PAGES: custom_page(cp)
+    extras()
     nf = head("404.html", "Page not found | Poonam Traders", "This page does not exist. Go to the Poonam Traders home page or call for a scrap quote.", ld()).replace('content="index, follow, max-image-preview:large"', 'content="noindex"').replace(f'<link rel="canonical" href="{D}/404.html">\n', "").replace(f'<meta property="og:url" content="{D}/404.html">\n', "") + header() + f'''
 <section class="phero"><div class="wrap"><h1>Page not found</h1><p class="lead">The page you were looking for has moved or does not exist.</p>
 <div class="h-b"><a class="btn red" href="index.html">Go to home</a><a class="btn ghost" href="tel:{TEL}">{I["phone"]} {PH}</a></div></div></section>

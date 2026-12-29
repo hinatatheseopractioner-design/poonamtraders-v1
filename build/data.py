@@ -49,14 +49,14 @@ for m in _j("materials.json")["materials"]:
                       "kw": m.get("keyword", m["name"]), "lead": m["lead"],
                       "grades": [(g["grade"], g.get("sources", "")) for g in m.get("grades", [])],
                       "faqs": [(f["q"], f["a"]) for f in m.get("faqs", [])],
-                      "seo": {k: m.get(k) for k in ("seo_title", "seo_description", "schema", "noindex")}})
+                      "seo": {k: m.get(k) for k in ("seo_title", "seo_description", "schema", "structured_data", "noindex")}})
 MAT = {m["slug"]: m for m in MATERIALS}
 
 INDUSTRIES = [(x["name"], x["text"]) for x in _j("industries.json")["industries"]]
 
 LOCATIONS = [{"slug": l["slug"], "city": l["city"], "district": l.get("district", l["city"]), "areas": l["areas"],
               "inds": l["industries"], "note": l["note"], "rate_adjust": l.get("rate_adjust", 0),
-              "seo": {k: l.get(k) for k in ("seo_title", "seo_description", "schema", "noindex")}} for l in _j("locations.json")["locations"]]
+              "seo": {k: l.get(k) for k in ("seo_title", "seo_description", "schema", "structured_data", "noindex")}} for l in _j("locations.json")["locations"]]
 
 _a = _j("about.json")
 PILLARS = _a.get("pillars", [])
@@ -104,7 +104,7 @@ for path in glob.glob(os.path.join(CONTENT, "posts", "*.md")):
     POSTS.append({"slug": slug, "title": meta.get("title", slug), "desc": meta.get("description", ""), "date": d,
                   "cat": meta.get("category", "Guides"), "read": int(meta.get("read_minutes") or 4),
                   "img": meta.get("photo") or meta.get("image") or "inspect", "body": _to_html(body),
-                  "seo": {k: meta.get(k) for k in ("seo_title", "schema", "noindex")}})
+                  "seo": {k: meta.get(k) for k in ("seo_title", "schema", "structured_data", "noindex")}})
 POSTS.sort(key=lambda p: p["date"], reverse=True)
 
 
@@ -112,3 +112,25 @@ try:
     PAGESEO = _j("pages.json")
 except FileNotFoundError:
     PAGESEO = {}
+
+# Header menu, footer columns and buttons (Pages CMS: Menu and footer)
+try:
+    NAV = _j("navigation.json")
+except FileNotFoundError:
+    NAV = {}
+
+# Pages made with the page builder (Pages CMS: Custom pages), one JSON file each
+CUSTOM_PAGES = []
+for path in sorted(glob.glob(os.path.join(CONTENT, "custom-pages", "*.json"))):
+    try:
+        with open(path, encoding="utf-8") as f:
+            pg = json.load(f)
+    except Exception as e:
+        print(f"WARNING: skipped {os.path.basename(path)}: {e}")
+        continue
+    if pg.get("draft"):
+        continue
+    slug = re.sub(r"[^a-z0-9-]+", "-", (pg.get("slug") or os.path.splitext(os.path.basename(path))[0]).lower()).strip("-")
+    if slug:
+        pg["slug"] = slug
+        CUSTOM_PAGES.append(pg)
