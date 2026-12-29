@@ -51,6 +51,13 @@ content:
       - name: draft
         label: Draft (hide from site)
         type: boolean
+      - { name: seo_title, label: "SEO title (leave empty to use the post title)", type: string }
+      - { name: noindex, label: "Hide from Google (noindex)", type: boolean }
+      - name: schema
+        label: "Extra schema markup (JSON-LD, added on top of the automatic Article schema)"
+        type: code
+        options:
+          format: json
       - name: body
         label: Article
         type: rich-text
@@ -129,6 +136,148 @@ content:
       - { name: google_analytics_id, label: "Google Analytics 4 ID (G-XXXXXXX)", type: string }
       - { name: gsc_verification, label: "Search Console verification code (content of the meta tag only)", type: string }
 
+  # ---------- SEO ----------
+  - name: page_seo
+    label: Page SEO and schema
+    type: file
+    path: content/pages.json
+    fields:
+      - name: home
+        label: "Home page"
+        type: object
+        fields:
+          - { name: seo_title, label: "SEO title (leave empty for automatic)", type: string }
+          - { name: seo_description, label: "Meta description (leave empty for automatic)", type: text }
+          - { name: h1, label: "Page headline H1 (leave empty for automatic)", type: string }
+          - { name: lead, label: "Text under the headline (leave empty for automatic)", type: text }
+          - { name: og_image, label: "Social share image (leave empty for default)", type: image }
+          - { name: noindex, label: "Hide from Google (noindex)", type: boolean }
+          - name: schema
+            label: "Extra schema markup (JSON-LD, added on top of the automatic schema)"
+            type: code
+            options:
+              format: json
+      - name: materials
+        label: "What we buy (materials hub)"
+        type: object
+        fields:
+          - { name: seo_title, label: "SEO title (leave empty for automatic)", type: string }
+          - { name: seo_description, label: "Meta description (leave empty for automatic)", type: text }
+          - { name: h1, label: "Page headline H1 (leave empty for automatic)", type: string }
+          - { name: lead, label: "Text under the headline (leave empty for automatic)", type: text }
+          - { name: og_image, label: "Social share image (leave empty for default)", type: image }
+          - { name: noindex, label: "Hide from Google (noindex)", type: boolean }
+          - name: schema
+            label: "Extra schema markup (JSON-LD, added on top of the automatic schema)"
+            type: code
+            options:
+              format: json
+      - name: scrap_rates
+        label: "Scrap rates"
+        type: object
+        fields:
+          - { name: seo_title, label: "SEO title (leave empty for automatic)", type: string }
+          - { name: seo_description, label: "Meta description (leave empty for automatic)", type: text }
+          - { name: h1, label: "Page headline H1 (leave empty for automatic)", type: string }
+          - { name: lead, label: "Text under the headline (leave empty for automatic)", type: text }
+          - { name: og_image, label: "Social share image (leave empty for default)", type: image }
+          - { name: noindex, label: "Hide from Google (noindex)", type: boolean }
+          - name: schema
+            label: "Extra schema markup (JSON-LD, added on top of the automatic schema)"
+            type: code
+            options:
+              format: json
+      - name: service_areas
+        label: "Service areas hub"
+        type: object
+        fields:
+          - { name: seo_title, label: "SEO title (leave empty for automatic)", type: string }
+          - { name: seo_description, label: "Meta description (leave empty for automatic)", type: text }
+          - { name: h1, label: "Page headline H1 (leave empty for automatic)", type: string }
+          - { name: lead, label: "Text under the headline (leave empty for automatic)", type: text }
+          - { name: og_image, label: "Social share image (leave empty for default)", type: image }
+          - { name: noindex, label: "Hide from Google (noindex)", type: boolean }
+          - name: schema
+            label: "Extra schema markup (JSON-LD, added on top of the automatic schema)"
+            type: code
+            options:
+              format: json
+      - name: industries
+        label: "Industries"
+        type: object
+        fields:
+          - { name: seo_title, label: "SEO title (leave empty for automatic)", type: string }
+          - { name: seo_description, label: "Meta description (leave empty for automatic)", type: text }
+          - { name: h1, label: "Page headline H1 (leave empty for automatic)", type: string }
+          - { name: lead, label: "Text under the headline (leave empty for automatic)", type: text }
+          - { name: og_image, label: "Social share image (leave empty for default)", type: image }
+          - { name: noindex, label: "Hide from Google (noindex)", type: boolean }
+          - name: schema
+            label: "Extra schema markup (JSON-LD, added on top of the automatic schema)"
+            type: code
+            options:
+              format: json
+      - name: who_we_are
+        label: "Who we are"
+        type: object
+        fields:
+          - { name: seo_title, label: "SEO title (leave empty for automatic)", type: string }
+          - { name: seo_description, label: "Meta description (leave empty for automatic)", type: text }
+          - { name: h1, label: "Page headline H1 (leave empty for automatic)", type: string }
+          - { name: lead, label: "Text under the headline (leave empty for automatic)", type: text }
+          - { name: og_image, label: "Social share image (leave empty for default)", type: image }
+          - { name: noindex, label: "Hide from Google (noindex)", type: boolean }
+          - name: schema
+            label: "Extra schema markup (JSON-LD, added on top of the automatic schema)"
+            type: code
+            options:
+              format: json
+      - name: contact
+        label: "Contact"
+        type: object
+        fields:
+          - { name: seo_title, label: "SEO title (leave empty for automatic)", type: string }
+          - { name: seo_description, label: "Meta description (leave empty for automatic)", type: text }
+          - { name: h1, label: "Page headline H1 (leave empty for automatic)", type: string }
+          - { name: lead, label: "Text under the headline (leave empty for automatic)", type: text }
+          - { name: og_image, label: "Social share image (leave empty for default)", type: image }
+          - { name: noindex, label: "Hide from Google (noindex)", type: boolean }
+          - name: schema
+            label: "Extra schema markup (JSON-LD, added on top of the automatic schema)"
+            type: code
+            options:
+              format: json
+      - name: blog
+        label: "Blog home"
+        type: object
+        fields:
+          - { name: seo_title, label: "SEO title (leave empty for automatic)", type: string }
+          - { name: seo_description, label: "Meta description (leave empty for automatic)", type: text }
+          - { name: h1, label: "Page headline H1 (leave empty for automatic)", type: string }
+          - { name: lead, label: "Text under the headline (leave empty for automatic)", type: text }
+          - { name: og_image, label: "Social share image (leave empty for default)", type: image }
+          - { name: noindex, label: "Hide from Google (noindex)", type: boolean }
+          - name: schema
+            label: "Extra schema markup (JSON-LD, added on top of the automatic schema)"
+            type: code
+            options:
+              format: json
+      - name: brand
+        label: "Brand assets"
+        type: object
+        fields:
+          - { name: seo_title, label: "SEO title (leave empty for automatic)", type: string }
+          - { name: seo_description, label: "Meta description (leave empty for automatic)", type: text }
+          - { name: h1, label: "Page headline H1 (leave empty for automatic)", type: string }
+          - { name: lead, label: "Text under the headline (leave empty for automatic)", type: text }
+          - { name: og_image, label: "Social share image (leave empty for default)", type: image }
+          - { name: noindex, label: "Hide from Google (noindex)", type: boolean }
+          - name: schema
+            label: "Extra schema markup (JSON-LD, added on top of the automatic schema)"
+            type: code
+            options:
+              format: json
+
   # ---------- Pages ----------
   - name: home
     label: Home page
@@ -149,6 +298,23 @@ content:
       - { name: sell_text, label: Sell section text, type: text }
       - { name: sell_points, label: Sell section ticks, type: string, list: true }
       - { name: sell_photo, label: Sell section photo (leave empty for default), type: image }
+      - name: flow
+        label: "Process cards (Lifted, Weighed, Sorted, Made new)"
+        type: object
+        list: true
+        fields:
+          - { name: title, type: string }
+          - { name: text, type: text }
+      - name: vendor_cards
+        label: "One vendor cards (Factories, Warehouses, Plant closures)"
+        type: object
+        list: true
+        fields:
+          - { name: title, type: string }
+          - { name: text, type: text }
+          - { name: points, label: Ticks, type: string, list: true }
+          - { name: button, label: Button text, type: string }
+          - { name: link, label: "Button link (e.g. contact.html#quote)", type: string }
       - name: faqs
         label: FAQs
         type: object
@@ -204,6 +370,14 @@ content:
             fields:
               - { name: q, label: Question, type: string }
               - { name: a, label: Answer, type: text }
+          - { name: seo_title, label: "SEO title (leave empty to use the automatic one)", type: string }
+          - { name: seo_description, label: "Meta description (leave empty to use the automatic one)", type: text }
+          - { name: noindex, label: "Hide from Google (noindex)", type: boolean }
+          - name: schema
+            label: "Extra schema markup (JSON-LD, added on top of the automatic schema)"
+            type: code
+            options:
+              format: json
 
   - name: locations
     label: City pages
@@ -220,6 +394,14 @@ content:
           - { name: areas, label: Industrial areas, type: string, list: true }
           - { name: industries, label: Main industries, type: text }
           - { name: note, label: Local note, type: text }
+          - { name: seo_title, label: "SEO title (leave empty to use the automatic one)", type: string }
+          - { name: seo_description, label: "Meta description (leave empty to use the automatic one)", type: text }
+          - { name: noindex, label: "Hide from Google (noindex)", type: boolean }
+          - name: schema
+            label: "Extra schema markup (JSON-LD, added on top of the automatic schema)"
+            type: code
+            options:
+              format: json
 
   - name: industries
     label: Industries
