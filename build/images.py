@@ -13,12 +13,15 @@ import os, io, urllib.request
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 CACHE = os.path.join(ROOT, ".imgcache")
-WIDTHS = (480, 800, 1200, 1800)
-QUALITY = 72
+WIDTHS = (400, 640, 960, 1280, 1800)
+# Byte budget per width: quality steps down until the file fits, so noisy photos
+# (metal, scrap heaps) don't end up 3 to 5 times heavier than calm ones.
+BUDGET = {400: 28_000, 640: 52_000, 960: 90_000, 1280: 140_000, 1800: 230_000}
+QUALITIES = (72, 64, 56, 48, 42, 36)
 _done = {}
 
 try:
-    from PIL import Image
+    from PIL import Image, ImageFilter
 except ImportError:  # Pillow missing: keep the old behaviour
     Image = None
 
@@ -46,8 +49,19 @@ def _source(pid):
         return None
 
 
-def variants(pid, out_dir):
-    """Return [(width, file name)] for a photo, writing WebP files into out_dir."""
+def _fit(im, budget):
+    """Highest quality WebP that fits the byte budget (or the lowest quality tried)."""
+    for q in QUALITIES:
+        buf = io.BytesIO()
+        im.save(buf, "WEBP", quality=q, method=5)
+        if buf.tell() <= budget:
+            break
+    return buf
+
+
+def variants(pid, out_dir, scale=1.0):
+    """Return [(width, file name)] for a photo, writing WebP files into out_dir.
+    scale < 1 tightens the byte budget (used for the dimmed hero background)."""
     if Image is None:
         return []
     if pid in _done:
@@ -69,7 +83,13 @@ def variants(pid, out_dir):
             cached = os.path.join(CACHE, name)
             if not os.path.exists(cached):
                 h = round(im.height * w / full)
-                im.resize((w, h), Image.LANCZOS).save(cached, "WEBP", quality=QUALITY, method=6)
+                small = im.resize((w, h), Image.LANCZOS)
+                budget = BUDGET.get(w, 230_000) * scale
+                buf = _fit(small, budget)
+                if buf.tell() > budget:  # very grainy photo: a light denoise, then try again
+                    buf = _fit(small.filter(ImageFilter.GaussianBlur(0.7)), budget)
+                with open(cached, "wb") as f:
+                    f.write(buf.getvalue())
             with open(cached, "rb") as fi, open(os.path.join(out_dir, name), "wb") as fo:
                 fo.write(fi.read())
             res.append((w, name))

@@ -24,7 +24,7 @@ def _min_css(css):
     css = re.sub(r"\s+", " ", css)
     css = re.sub(r"\s*([{};,>])\s*", r"\1", css)
     return css.replace(";}", "}").strip()
-CSS_MIN = _min_css(open(os.path.join(ROOT, "assets", "style.css"), encoding="utf-8").read())
+CSS_MIN = _min_css(open(os.path.join(ROOT, "assets", "style.css"), encoding="utf-8").read()).replace("url(fonts/", "url(/assets/fonts/")
 CSSV = hashlib.md5(CSS_MIN.encode()).hexdigest()[:8]
 
 # ---------- SEO text helpers ----------
@@ -55,7 +55,7 @@ PEX = {"hero": 39839890, "yard": 29693630, "truck": 13682408, "inspect": 3736705
        "ewaste": 7598913, "battery": 6473244, "appliance": 11229452, "hdpe": 27312908, "pp": 27312908}
 ALIAS = {"cardboard": "cardboard-pile"}
 def is_path(key): return "/" in key or "." in key
-def img(key, alt, root="", w=1000, h=667, eager=False, cls="", sizes=None, lazy=True):
+def img(key, alt, root="", w=1000, h=667, eager=False, cls="", sizes=None, lazy=True, budget=1.0):
     """Image tag. Pexels photos are self hosted as WebP with srcset (see images.py).
     eager=True: LCP image (fetchpriority high). lazy=False: above the fold, not lazy."""
     key = ALIAS.get(key, key)
@@ -66,10 +66,10 @@ def img(key, alt, root="", w=1000, h=667, eager=False, cls="", sizes=None, lazy=
         return f'<img{c} src="{src}" alt="{E(alt)}" width="{w}" height="{h}" {load} decoding="async">'
     fb = f"{root}assets/img/{key}.webp"
     if key in PEX:
-        vs = variants(PEX[key], os.path.join(OUT, "assets", "img", "p"))
+        vs = variants(PEX[key], os.path.join(OUT, "assets", "img", "p"), budget)
         if vs:
             srcset = ", ".join(f"/assets/img/p/{n} {vw}w" for vw, n in vs)
-            src = next((n for vw, n in vs if vw >= min(w, 1200)), vs[-1][1])
+            src = next((n for vw, n in vs if vw >= min(w, 960)), vs[-1][1])
             sz = sizes or f"(min-width: 1000px) {min(w, 900)}px, 100vw"
             return (f'<img{c} src="/assets/img/p/{src}" srcset="{srcset}" sizes="{sz}" alt="{E(alt)}" '
                     f'width="{w}" height="{h}" {load} decoding="async">')
@@ -102,7 +102,7 @@ MARK = ('<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="4
         '<path fill="#fff" d="M14.14 22.19 18.58 22.16V23.53Q18.58 24.98 19.32 25.73Q20.07 26.47 21.58 26.47Q22.51 26.47 23.30 26.13Q24.1 25.79 24.31 25.42L25.15 28.61Q24.59 29.20 23.41 29.65Q22.24 30.10 20.69 30.10Q18.92 30.10 17.43 29.49Q15.94 28.89 15.04 27.48Q14.14 26.07 14.14 23.65ZM18.58 22.6H14.14V21.42Q14.14 20.77 13.93 20.32Q13.71 19.87 12.90 19.87H12.25Q12.13 19.62 12.04 19.25Q11.94 18.88 11.94 18.53Q11.94 17.36 12.70 16.80Q13.46 16.24 14.70 16.24Q16.50 16.24 17.54 17.28Q18.58 18.32 18.58 20.55ZM28.56 18.13V35.0Q28.22 35.12 27.64 35.18Q27.07 35.24 26.51 35.24Q25.37 35.24 24.75 34.81Q24.13 34.38 24.13 33.32V16.49Q24.50 16.36 25.04 16.30Q25.58 16.24 26.14 16.24Q27.29 16.24 27.92 16.66Q28.56 17.08 28.56 18.13Z"/>'
         '<path fill="#1a1a1a" d="M37.60 36.15Q35.89 36.15 34.88 35.73Q33.86 35.31 33.41 34.34Q32.95 33.37 32.95 31.72L32.97 22.77H36.16L36.14 31.82Q36.14 32.52 36.51 32.89Q36.88 33.26 37.59 33.26H39.03V36.15ZM31.43 28.02V25.51H39.03V28.02Z"/></svg>')
 def logo(root=""):
-    return f'<a class="logo" href="{root}index.html">{MARK}<span><b>Poonam Traders</b><small>Industrial scrap buyers</small></span></a>'
+    return f'<a class="logo" href="{root}index.html">{MARK}<span><b>Poonam Traders</b></span></a>'
 
 # ---------- schema ----------
 def org_ld():
@@ -199,7 +199,7 @@ def head(path, title, desc, schema, root="", og_img=None, og_type="website"):
 <link rel="manifest" href="{root}site.webmanifest">
 <link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v={CSSV}">
+<style>{CSS_MIN}</style>
 {GSC}{GA}{schema}
 </head>
 <body>
@@ -304,7 +304,7 @@ def phero(items, h1, lead, root="", photo=None, extra=""):
     o = OVR.get(CUR["path"]) or {}
     h1 = (o.get("h1") or "").strip() or h1
     lead = (o.get("lead") or "").strip() or lead
-    pic = f'<div class="ph-img">{img(photo, h1, root, 900, 600, eager=True)}</div>' if photo else ""
+    pic = f'<div class="ph-img">{img(photo, h1, root, 900, 600, eager=True, sizes="(min-width: 1000px) 50vw, 100vw")}</div>' if photo else ""
     return f'''<section class="phero{" has-img" if photo else ""}"><div class="wrap">
 <div class="ph-t">{crumbs(items, root)}<h1>{h1}</h1><p class="lead">{lead}</p>{extra}</div>{pic}
 </div></section>
@@ -463,14 +463,14 @@ def home():
     flow = "".join(f'<li><div class="fl-art">{ILL[i]}<span class="fl-n">{n + 1:02d}</span></div><div class="fl-b"><h3>{a}</h3><p>{b}</p></div></li>' for n, (i, a, b) in enumerate(FLOW))
     chips = [("Ferrous", "c1"), ("Copper", "c2"), ("Corrugated", "c3"), ("HDPE drums", "c4"), ("E-waste", "c5"), ("SS 304", "c6")]
     chip_h = "".join(f'<span class="fchip {c}">{I["check"]} {t}</span>' for t, c in chips)
-    mats = "".join(f'<a class="mt" href="{m["slug"]}.html"><div class="mt-img">{img(m["img"], m["name"], "", 640, 440)}</div><div class="mt-b"><h3>{m["name"]}</h3><p>{m["short"]}</p><span class="mt-go">{I["arrow"]}</span></div></a>' for m in MATERIALS)
+    mats = "".join(f'<a class="mt" href="{m["slug"]}.html"><div class="mt-img">{img(m["img"], m["name"], "", 640, 440, sizes="(min-width: 1000px) 300px, 50vw")}</div><div class="mt-b"><h3>{m["name"]}</h3><p>{m["short"]}</p><span class="mt-go">{I["arrow"]}</span></div></a>' for m in MATERIALS)
     PILE = {"factory": "factory", "box": "warehouse", "crane": "closure"}
     aud = "".join(f'<div class="dcard"><img class="dc-pile" src="assets/img/pile-{PILE.get(i, "factory")}.svg" alt="" width="260" height="180" loading="lazy"><span class="fi">{IC[i]}</span><h3>{t}</h3><p>{d}</p><ul class="ticks">{"".join(f"<li>{I[chr(99)+chr(104)+chr(101)+chr(99)+chr(107)]} {x}</li>" for x in bl)}</ul><a class="btn red" href="{u}">{c} {I["arrow"]}</a></div>' for i, t, d, bl, u, c in AUD)
     rr = "".join(f'<tr><th scope="row">{r[1]}<small>{r[2]}</small></th><td class="cat"><span class="tag">{r[0]}</span></td><td class="rt">₹{r[3]:,} – {r[4]:,}<small>per kg</small></td></tr>' for r in RATES[:8])
     posts = "".join(post_card(b) for b in POSTS[:3])
     s = head("index.html", title, desc, ld(faq_ld(HOME_FAQ), {"@type": "WebSite", "@id": D + "/#site", "url": D + "/", "name": "Poonam Traders", "publisher": {"@id": BIZ_ID}}, {"@type": "ItemList", "name": "Main navigation", "itemListElement": [{"@type": "SiteNavigationElement", "position": i + 1, "name": n, "url": D + "/" + ("" if u == "index.html" else u)} for i, (n, u) in enumerate(QUICK)]})) + header("", "Home") + f'''
 <section class="hx">
-<div class="hx-bg">{img("hero", "Industrial scrap yard", "", 1800, 1100, eager=True, sizes="100vw")}</div>
+<div class="hx-bg">{img("hero", "Industrial scrap yard", "", 1800, 1100, eager=True, sizes="100vw", budget=0.6)}</div>
 <div class="wrap hx-in">
 <span class="badge">{I["pin"]} {E(HOME["badge"])}</span>
 <h1>{E(HOME["h1_before"])} <em>{E(HOME["h1_highlight"])}</em> {E(HOME["h1_after"])}</h1>
@@ -495,7 +495,7 @@ def home():
 <ul class="ticks big">{"".join(f"<li>{I['check']} {E(x)}</li>" for x in HOME.get("sell_points", []))}</ul>
 <div class="h-b"><a class="btn red" href="contact.html#quote">Get a quote {I["arrow"]}</a><a class="btn ghost" href="scrap-rates.html">Today's rates</a></div>
 </div>
-<div class="collage"><div class="cl-img">{img(HOME.get("sell_image") or "cardboard", "Scrap ready for lifting", "", 800, 800)}</div>{chip_h}
+<div class="collage"><div class="cl-img">{img(HOME.get("sell_image") or "cardboard", "Scrap ready for lifting", "", 800, 800, sizes="(min-width: 1000px) 480px, 100vw")}</div>{chip_h}
 <div class="cl-card"><span class="fi">{IC["scale"]}</span><div><b>Weighbridge slip</b><small>Shared for every lorry</small></div><span class="ok">{I["check"]}</span></div></div>
 </div></section>
 
@@ -783,7 +783,7 @@ def blog_post(b):
 <section class="phero"><div class="wrap narrowh">{crumbs([("Home", "index.html"), ("Blog", "blog.html"), (b["cat"], "")], R)}
 <span class="pc-m"><b>{b["cat"]}</b> · {fdate(b["date"])} · {b["read"]} min read</span><h1>{b["title"]}</h1><p class="lead">{b["desc"]}</p></div></section>
 <section class="sec"><div class="wrap two">
-<article class="prose post"><div class="post-img">{img(b["img"], b["title"], R, 1000, 600, eager=True)}</div>{b["body"].replace('src="/assets/', 'src="' + R + 'assets/').replace('src="assets/', 'src="' + R + 'assets/')}
+<article class="prose post"><div class="post-img">{img(b["img"], b["title"], R, 1000, 600, eager=True, sizes="(min-width: 920px) 880px, 100vw")}</div>{b["body"].replace('src="/assets/', 'src="' + R + 'assets/').replace('src="assets/', 'src="' + R + 'assets/')}
 <div class="box hl inpost"><h3>Have scrap to clear?</h3><p>Share the material and location and we will come back with a rate and a lifting date.</p><a class="btn red" href="{R}contact.html#quote">Get a quote {I["arrow"]}</a></div>
 </article>
 <aside class="side">
@@ -825,7 +825,7 @@ def who_page():
 <div class="h-b"><a class="btn red" href="contact.html#quote">Work with us</a><a class="btn ghost" href="#story">Our story</a></div></div>
 <div class="wh-img">{img("yard", "Poonam Traders scrap yard in Udhna, Surat", "", 900, 640, eager=True)}</div>
 </div>
-<div class="wrap prow">{img("truck", "Scrap lifting lorry", "", 600, 400)}{img("inspect", "Inspecting and grading scrap", "", 600, 400)}{img("iron", "Sorted ferrous scrap", "", 600, 400)}{img("cardboard", "Corrugated box waste", "", 600, 400)}</div>
+<div class="wrap prow">{img("truck", "Scrap lifting lorry", "", 600, 400, sizes="(min-width: 1000px) 300px, 50vw")}{img("inspect", "Inspecting and grading scrap", "", 600, 400, sizes="(min-width: 1000px) 300px, 50vw")}{img("iron", "Sorted ferrous scrap", "", 600, 400, sizes="(min-width: 1000px) 300px, 50vw")}{img("cardboard", "Corrugated box waste", "", 600, 400)}</div>
 </section>
 <nav class="subnav" aria-label="On this page"><div class="wrap"><a href="#numbers">Numbers</a><a href="#story">Our story</a><a href="#mission">Mission</a><a href="#values">Values</a><a href="#what">What we do</a><a href="#leadership">Leadership</a><a href="#faq">FAQ</a></div></nav>
 
