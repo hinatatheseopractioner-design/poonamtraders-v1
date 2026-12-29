@@ -62,5 +62,58 @@
       "q": "Do you take part in scrap tenders and auctions?",
       "a": "Yes. Send the tender or auction details and we will submit our bid."
     }
+  ],
+  "flow": [
+    {
+      "title": "Lifted",
+      "text": "Our lorry and team load the scrap at your gate."
+    },
+    {
+      "title": "Weighed",
+      "text": "Every vehicle on a weighbridge. You keep the slip."
+    },
+    {
+      "title": "Sorted",
+      "text": "Each grade separated at our Udhna yard."
+    },
+    {
+      "title": "Made new",
+      "text": "Melters, mills and recyclers turn it into raw material."
+    }
+  ],
+  "vendor_cards": [
+    {
+      "title": "Factories and plants",
+      "text": "Regular lifting from the production floor and stores, rated by grade every month.",
+      "points": [
+        "Weekly or monthly lifting day",
+        "Monthly rate sheet",
+        "GST bill and weighbridge slip"
+      ],
+      "button": "Set up regular lifting",
+      "link": "contact.html#quote"
+    },
+    {
+      "title": "Warehouses and offices",
+      "text": "Corrugated boxes, stretch film, pallets, old IT and UPS batteries on a fixed day.",
+      "points": [
+        "Bins or bale collection",
+        "Records shredding on request",
+        "E-waste and batteries"
+      ],
+      "button": "Plan a pickup",
+      "link": "paper-scrap.html"
+    },
+    {
+      "title": "Plant closures",
+      "text": "Closed units, old sheds and machinery. One price for the lot, site left clean.",
+      "points": [
+        "Single lot price",
+        "Dismantling and gas cutting",
+        "Site handed back clean"
+      ],
+      "button": "Book a site visit",
+      "link": "plant-dismantling.html"
+    }
   ]
 }
