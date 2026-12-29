@@ -128,8 +128,12 @@ NAV_OLD = [("Materials", "materials.html"), ("Industries", "industries.html"), (
        ("Scrap rates", "scrap-rates.html"), ("Blog", "blog.html"), ("Who we are", "who-we-are.html"), ("Contact", "contact.html")]
 
 GSC = f'<meta name="google-site-verification" content="{E(C["gsc"])}">\n' if C["gsc"] else ""
-GA = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={C["ga"]}"></script>\n'
-      f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","{C["ga"]}");</script>\n') if C["ga"] else ""
+# GA4 loads after the page: on the first scroll, tap or key press, or 2.5 s after load.
+# The page view is queued straight away, so it is still recorded when the script arrives.
+GA = (f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","{C["ga"]}");'
+      f'(function(){{var d=0,ev=["scroll","pointerdown","keydown","touchstart"];function l(){{if(d)return;d=1;ev.forEach(function(e){{removeEventListener(e,l,{{passive:true}})}});'
+      f'var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id={C["ga"]}";document.head.appendChild(s)}}'
+      f'ev.forEach(function(e){{addEventListener(e,l,{{passive:true,once:true}})}});addEventListener("load",function(){{setTimeout(l,2500)}})}})();</script>\n') if C["ga"] else ""
 
 # ---------- per page SEO and schema overrides (Pages CMS: Page SEO and schema) ----------
 PAGE_KEYS = {"home": "index.html", "materials": "materials.html", "scrap_rates": "scrap-rates.html", "service_areas": "service-areas.html",
