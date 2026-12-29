@@ -530,10 +530,10 @@ content:
                   - { name: label, label: Text, type: string }
                   - { name: link, label: Link, type: string }
                   - name: auto
-                    label: "Or an automatic list (fills itself)"
+                    label: "Or an automatic list (fills itself): cities = Scrap buyer in X, city_names = just the city"
                     type: select
                     options:
-                      values: [none, cities, materials, latest_posts, custom_pages]
+                      values: [none, cities, city_names, materials, industries, latest_posts, custom_pages]
       - name: header_button
         label: Header button
         type: object
@@ -555,10 +555,10 @@ content:
               - { name: label, label: Text, type: string }
               - { name: link, label: Link, type: string }
               - name: auto
-                label: "Or an automatic list (fills itself)"
+                label: "Or an automatic list (fills itself): cities = Scrap buyer in X, city_names = just the city"
                 type: select
                 options:
-                  values: [none, cities, materials, latest_posts, custom_pages]
+                  values: [none, cities, city_names, materials, industries, latest_posts, custom_pages]
       - { name: copyright, label: Copyright line, type: string }
 
   # ---------- Pages ----------
@@ -693,16 +693,51 @@ content:
             component: structured_data
 
   - name: industries
-    label: Industries
+    label: Industries (one page each)
     type: file
     path: content/industries.json
     fields:
       - name: industries
+        label: Industries
         type: object
         list: true
         fields:
-          - { name: name, type: string }
-          - { name: text, type: text }
+          - { name: name, label: "Industry name (e.g. Textile and embroidery)", type: string }
+          - { name: slug, label: "URL name (e.g. textile gives /industries/textile/)", type: string }
+          - { name: text, label: Short line for the industries page card, type: text }
+          - { name: intro, label: Intro under the page title, type: text }
+          - { name: clusters, label: "Where we lift (GIDC estates and areas)", type: string, list: true }
+          - name: scrap
+            label: Scrap we buy from this industry
+            type: object
+            list: true
+            fields:
+              - { name: item, label: Scrap, type: string }
+              - { name: detail, label: What it usually is, type: text }
+              - name: material
+                label: Links to material page
+                type: select
+                options:
+                  values: [ferrous-scrap, non-ferrous-scrap, paper-scrap, plastic-scrap, e-waste-battery-scrap, plant-dismantling]
+          - { name: notes, label: "Good to know box (optional)", type: text }
+          - name: faqs
+            label: FAQs (adds FAQ schema automatically)
+            type: object
+            list: true
+            fields:
+              - { name: q, label: Question, type: string }
+              - { name: a, label: Answer, type: text }
+          - { name: seo_title, label: "SEO title (leave empty to use the automatic one)", type: string }
+          - { name: seo_description, label: "Meta description (leave empty to use the intro)", type: text }
+          - { name: noindex, label: "Hide from Google (noindex)", type: boolean }
+          - name: schema
+            label: "Extra schema markup (JSON-LD, added on top of the automatic schema)"
+            type: code
+            options:
+              format: json
+          - name: structured_data
+            label: "Schema builder: pick a type and fill the form (no code needed)"
+            component: structured_data
 
   - name: about
     label: Who we are
