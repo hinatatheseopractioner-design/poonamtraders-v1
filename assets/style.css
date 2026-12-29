@@ -680,3 +680,13 @@ address svg{color:var(--or);margin-top:5px}
 @media (max-width:380px){.mt{min-height:170px}.flow4 .fl-art svg{max-height:80px}}
 @media (max-width:640px){.collage .fchip:nth-of-type(n+5){display:none}.collage{margin-inline:8px}}
 @media (max-width:640px){.rtab td.cat{font-size:.74rem;font-weight:800;color:var(--or2);text-transform:uppercase;letter-spacing:.06em}}
+
+/* Page builder sections (Pages CMS: Custom pages) */
+.cp-it{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.cp-it.rev .cp-img{order:2}
+.cp-img img{width:100%;height:auto;border-radius:var(--r);object-fit:cover}
+.cp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:28px}
+.cp-card{display:flex;flex-direction:column;padding:28px;border:1px solid var(--line);border-radius:var(--r);background:#fff;text-decoration:none;color:inherit}
+.cp-card p{color:var(--mut);margin:0 0 1em}
+a.cp-card:hover{border-color:var(--or)}
+@media (max-width:860px){.cp-it{grid-template-columns:1fr;gap:28px}.cp-it.rev .cp-img{order:0}}
