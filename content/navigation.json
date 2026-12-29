@@ -1,0 +1,225 @@
+{
+  "header_menu": [
+    {
+      "label": "What we buy",
+      "link": "/materials/",
+      "columns": [
+        {
+          "heading": "For factories and plants",
+          "links": [
+            {
+              "label": "Regular scrap lifting",
+              "link": "/contact/#quote",
+              "auto": "none"
+            },
+            {
+              "label": "Ferrous scrap",
+              "link": "/materials/ferrous-scrap/",
+              "auto": "none"
+            },
+            {
+              "label": "Non ferrous scrap",
+              "link": "/materials/non-ferrous-scrap/",
+              "auto": "none"
+            },
+            {
+              "label": "Plant dismantling",
+              "link": "/plant-dismantling/",
+              "auto": "none"
+            }
+          ]
+        },
+        {
+          "heading": "For warehouses and offices",
+          "links": [
+            {
+              "label": "Corrugated and paper waste",
+              "link": "/materials/paper-scrap/",
+              "auto": "none"
+            },
+            {
+              "label": "Plastic and film",
+              "link": "/materials/plastic-scrap/",
+              "auto": "none"
+            },
+            {
+              "label": "E-waste and batteries",
+              "link": "/materials/e-waste-battery-scrap/",
+              "auto": "none"
+            }
+          ]
+        },
+        {
+          "heading": "By industry",
+          "links": [
+            {
+              "label": "Textile and embroidery",
+              "link": "/industries/",
+              "auto": "none"
+            },
+            {
+              "label": "Chemical and pharma",
+              "link": "/industries/",
+              "auto": "none"
+            },
+            {
+              "label": "Engineering and fabrication",
+              "link": "/industries/",
+              "auto": "none"
+            },
+            {
+              "label": "Warehouses and logistics",
+              "link": "/industries/",
+              "auto": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Scrap rates",
+      "link": "/scrap-rates/",
+      "columns": []
+    },
+    {
+      "label": "Service areas",
+      "link": "/service-areas/",
+      "columns": [
+        {
+          "heading": "Service areas",
+          "links": [
+            {
+              "label": "",
+              "link": "",
+              "auto": "cities"
+            },
+            {
+              "label": "All service areas",
+              "link": "/service-areas/",
+              "auto": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Company",
+      "link": "/who-we-are/",
+      "columns": [
+        {
+          "heading": "Company",
+          "links": [
+            {
+              "label": "Who we are",
+              "link": "/who-we-are/",
+              "auto": "none"
+            },
+            {
+              "label": "Our story",
+              "link": "/who-we-are/#story",
+              "auto": "none"
+            },
+            {
+              "label": "Leadership",
+              "link": "/who-we-are/#leadership",
+              "auto": "none"
+            },
+            {
+              "label": "Contact",
+              "link": "/contact/",
+              "auto": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Blog",
+      "link": "/blog/",
+      "columns": []
+    }
+  ],
+  "header_button": {
+    "label": "Sell scrap",
+    "link": "/contact/#quote"
+  },
+  "footer_text": "Buying industrial scrap from factories, warehouses and project sites across South Gujarat.",
+  "footer_columns": [
+    {
+      "heading": "Solutions",
+      "links": [
+        {
+          "label": "",
+          "link": "",
+          "auto": "materials"
+        }
+      ]
+    },
+    {
+      "heading": "Company",
+      "links": [
+        {
+          "label": "Who we are",
+          "link": "/who-we-are/",
+          "auto": "none"
+        },
+        {
+          "label": "Our story",
+          "link": "/who-we-are/#story",
+          "auto": "none"
+        },
+        {
+          "label": "Leadership",
+          "link": "/who-we-are/#leadership",
+          "auto": "none"
+        },
+        {
+          "label": "Industries",
+          "link": "/industries/",
+          "auto": "none"
+        },
+        {
+          "label": "Contact",
+          "link": "/contact/",
+          "auto": "none"
+        },
+        {
+          "label": "Brand assets",
+          "link": "/brand/",
+          "auto": "none"
+        }
+      ]
+    },
+    {
+      "heading": "Resources",
+      "links": [
+        {
+          "label": "Scrap rates today",
+          "link": "/scrap-rates/",
+          "auto": "none"
+        },
+        {
+          "label": "Blog",
+          "link": "/blog/",
+          "auto": "none"
+        },
+        {
+          "label": "",
+          "link": "",
+          "auto": "latest_posts"
+        },
+        {
+          "label": "Service areas",
+          "link": "/service-areas/",
+          "auto": "none"
+        },
+        {
+          "label": "Sitemap",
+          "link": "/sitemap.xml",
+          "auto": "none"
+        }
+      ]
+    }
+  ],
+  "copyright": "© 2026 Poonam Traders, Surat. All rights reserved."
+}
