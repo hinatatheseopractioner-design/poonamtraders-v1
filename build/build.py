@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """Corporate B2B site generator for Poonam Traders. Run: python3 build2.py"""
 import os, re, json, html, shutil, urllib.parse
-import datetime
+import datetime, hashlib
+from images import variants
 from data import (C, px, REGION, BIZ, PROMISES, STEPS, MATERIALS, MAT, INDUSTRIES, LOCATIONS, HOME, HOME_FAQ,
                   RATES_UPDATED, RATES_SAMPLE, RATES, LEADERS, VALUES, STORY, MVG, PILLARS, POSTS, MARKET, ROOT, PAGESEO)
 
@@ -18,27 +19,63 @@ TEL = C["phone_tel"]; PH = C["phone_display"]; WA = C["whatsapp"]
 def wa(text="Hello Poonam Traders, we have industrial scrap to sell. Please share your rate."):
     return f"https://wa.me/{WA}?text=" + urllib.parse.quote(text)
 
-# ---------- images (free Pexels photos, local fallback) ----------
+def _min_css(css):
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s+", " ", css)
+    css = re.sub(r"\s*([{};,>])\s*", r"\1", css)
+    return css.replace(";}", "}").strip()
+CSS_MIN = _min_css(open(os.path.join(ROOT, "assets", "style.css"), encoding="utf-8").read())
+CSSV = hashlib.md5(CSS_MIN.encode()).hexdigest()[:8]
+
+# ---------- SEO text helpers ----------
+B = " | Poonam Traders"
+def fit(options, limit):
+    """First option within the limit (Google shows about 60 title and 155 description characters)."""
+    for o in options:
+        if len(o) <= limit: return o
+    return options[-1]
+MAT_META = {  # default title and meta per material page; each can be overridden in the CMS
+ "ferrous-scrap": ("Ferrous Scrap Buyer in Surat, South Gujarat" + B,
+   "We buy HMS, MS turnings, CRC cuttings, cast iron and old machinery from factories and sites in South Gujarat. Rates by grade, GST bill, bank payment."),
+ "non-ferrous-scrap": ("Copper, Brass & Aluminium Scrap Buyer Surat" + B,
+   "Copper, brass, aluminium and stainless steel scrap from plants across South Gujarat. Each grade weighed and paid separately. GST bill, bank payment."),
+ "paper-scrap": ("Paper & Corrugated Box Scrap Buyer in Surat" + B,
+   "We buy corrugated boxes, kraft paper, cores and office records from warehouses and packaging units. Bins or scheduled bale collection in South Gujarat."),
+ "plastic-scrap": ("Industrial Plastic Scrap Buyer in Surat" + B,
+   "HDPE, LDPE film, PP, drums, crates and moulding rejects from chemical, textile and FMCG units. Clean, sorted plastic is rated by polymer. GST bill."),
+ "e-waste-battery-scrap": ("E-waste & Battery Scrap Buyer in Surat" + B,
+   "Old computers, servers, UPS, panels, cables and lead acid batteries from offices and plants in South Gujarat. Data bearing items handled as you instruct."),
+ "plant-dismantling": ("Factory & Plant Dismantling in Surat" + B,
+   "Complete clearance of closed units, sheds, process lines and machinery in South Gujarat. One price for the lot, safe dismantling, clean site handover."),
+}
+
+# ---------- images (free Pexels photos, self hosted at build time) ----------
 PEX = {"hero": 39839890, "yard": 29693630, "truck": 13682408, "inspect": 37367055, "paper": 2058495,
        "iron": 6156586, "cast": 6156586, "lead": 30789632, "copper": 5279317, "aluminium": 6591428, "plastic": 27312908,
        "ewaste": 7598913, "battery": 6473244, "appliance": 11229452, "hdpe": 27312908, "pp": 27312908}
 ALIAS = {"cardboard": "cardboard-pile"}
 def is_path(key): return "/" in key or "." in key
-def img(key, alt, root="", w=1000, h=667, eager=False, cls=""):
+def img(key, alt, root="", w=1000, h=667, eager=False, cls="", sizes=None, lazy=True):
+    """Image tag. Pexels photos are self hosted as WebP with srcset (see images.py).
+    eager=True: LCP image (fetchpriority high). lazy=False: above the fold, not lazy."""
     key = ALIAS.get(key, key)
+    load = 'fetchpriority="high"' if eager else ('loading="lazy"' if lazy else "")
+    c = f' class="{cls}"' if cls else ""
     if is_path(key):
         src = key if key.startswith("http") else root + key.lstrip("/")
-        lazy = 'fetchpriority="high"' if eager else 'loading="lazy"'
-        c = f' class="{cls}"' if cls else ""
-        return f'<img{c} src="{src}" alt="{E(alt)}" width="{w}" height="{h}" {lazy} decoding="async">'
+        return f'<img{c} src="{src}" alt="{E(alt)}" width="{w}" height="{h}" {load} decoding="async">'
     fb = f"{root}assets/img/{key}.webp"
-    lazy = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    c = f' class="{cls}"' if cls else ""
     if key in PEX:
-        i = PEX[key]
-        return (f'<img{c} src="{px(i, w)}" alt="{E(alt)}" width="{w}" height="{h}" {lazy} decoding="async" '
+        vs = variants(PEX[key], os.path.join(OUT, "assets", "img", "p"))
+        if vs:
+            srcset = ", ".join(f"/assets/img/p/{n} {vw}w" for vw, n in vs)
+            src = next((n for vw, n in vs if vw >= min(w, 1200)), vs[-1][1])
+            sz = sizes or f"(min-width: 1000px) {min(w, 900)}px, 100vw"
+            return (f'<img{c} src="/assets/img/p/{src}" srcset="{srcset}" sizes="{sz}" alt="{E(alt)}" '
+                    f'width="{w}" height="{h}" {load} decoding="async">')
+        return (f'<img{c} src="{px(PEX[key], w)}" alt="{E(alt)}" width="{w}" height="{h}" {load} decoding="async" '
                 f'onerror="this.onerror=null;this.src=\'{fb}\'">')
-    return f'<img{c} src="{fb}" alt="{E(alt)}" width="{w}" height="{h}" {lazy} decoding="async">'
+    return f'<img{c} src="{fb}" alt="{E(alt)}" width="{w}" height="{h}" {load} decoding="async">'
 def abs_img(key):
     key = ALIAS.get(key, key)
     if is_path(key): return key if key.startswith("http") else f"{D}/{key.lstrip('/')}"
@@ -62,10 +99,10 @@ P_ICO = [  # promise icons: invoice, scale, bank, truck
 
 # ---------- logo ----------
 MARK = ('<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="24" fill="#16a34a"/>'
-        '<text x="21" y="35" text-anchor="middle" font-family="\'Baloo Bhai 2\', sans-serif" font-weight="700" font-size="31" fill="#fff">પ</text>'
-        '<text x="35.5" y="36" text-anchor="middle" font-family="\'Sora\', sans-serif" font-weight="800" font-size="19" fill="#1a1a1a">t</text></svg>')
+        '<path fill="#fff" d="M14.14 22.19 18.58 22.16V23.53Q18.58 24.98 19.32 25.73Q20.07 26.47 21.58 26.47Q22.51 26.47 23.30 26.13Q24.1 25.79 24.31 25.42L25.15 28.61Q24.59 29.20 23.41 29.65Q22.24 30.10 20.69 30.10Q18.92 30.10 17.43 29.49Q15.94 28.89 15.04 27.48Q14.14 26.07 14.14 23.65ZM18.58 22.6H14.14V21.42Q14.14 20.77 13.93 20.32Q13.71 19.87 12.90 19.87H12.25Q12.13 19.62 12.04 19.25Q11.94 18.88 11.94 18.53Q11.94 17.36 12.70 16.80Q13.46 16.24 14.70 16.24Q16.50 16.24 17.54 17.28Q18.58 18.32 18.58 20.55ZM28.56 18.13V35.0Q28.22 35.12 27.64 35.18Q27.07 35.24 26.51 35.24Q25.37 35.24 24.75 34.81Q24.13 34.38 24.13 33.32V16.49Q24.50 16.36 25.04 16.30Q25.58 16.24 26.14 16.24Q27.29 16.24 27.92 16.66Q28.56 17.08 28.56 18.13Z"/>'
+        '<path fill="#1a1a1a" d="M37.60 36.15Q35.89 36.15 34.88 35.73Q33.86 35.31 33.41 34.34Q32.95 33.37 32.95 31.72L32.97 22.77H36.16L36.14 31.82Q36.14 32.52 36.51 32.89Q36.88 33.26 37.59 33.26H39.03V36.15ZM31.43 28.02V25.51H39.03V28.02Z"/></svg>')
 def logo(root=""):
-    return f'<a class="logo" href="{root}index.html" aria-label="Poonam Traders home">{MARK}<span><b>Poonam Traders</b><small>Industrial scrap buyers</small></span></a>'
+    return f'<a class="logo" href="{root}index.html">{MARK}<span><b>Poonam Traders</b><small>Industrial scrap buyers</small></span></a>'
 
 # ---------- schema ----------
 def org_ld():
@@ -160,10 +197,9 @@ def head(path, title, desc, schema, root="", og_img=None, og_type="website"):
 <link rel="icon" href="{root}assets/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="{root}assets/apple-touch-icon.png">
 <link rel="manifest" href="{root}site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=Baloo+Bhai+2:wght@700&display=swap">
-<link rel="stylesheet" href="{root}assets/style.css">
+<link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v={CSSV}">
 {GSC}{GA}{schema}
 </head>
 <body>
@@ -284,9 +320,9 @@ def promises():
 def steps():
     return "".join(f'<li><span class="sn">{i + 1:02d}</span><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(STEPS))
 
-def mat_cards(root=""):
-    return "".join(f'''<a class="mcard" href="{root}{m["slug"]}.html"><div class="mc-img">{img(m["img"], m["name"], root, 640, 420)}</div>
-<div class="mc-b"><h3>{m["name"]}</h3><p>{m["short"]}</p><ul>{"".join(f"<li>{g[0]}</li>" for g in m["grades"][:4])}</ul><span class="more">View grades {I["arrow"]}</span></div></a>''' for m in MATERIALS)
+def mat_cards(root="", above_fold=False):
+    return "".join(f'''<a class="mcard" href="{root}{m["slug"]}.html"><div class="mc-img">{img(m["img"], m["name"], root, 640, 420, lazy=not (above_fold and n < 3), sizes="(min-width: 1000px) 400px, (min-width: 640px) 50vw, 100vw")}</div>
+<div class="mc-b"><h3>{m["name"]}</h3><p>{m["short"]}</p><ul>{"".join(f"<li>{g[0]}</li>" for g in m["grades"][:4])}</ul><span class="more">View grades {I["arrow"]}</span></div></a>''' for n, m in enumerate(MATERIALS))
 
 def map_block(root=""):
     chips = "".join(f'<a href="{root}industrial-scrap-buyer-{l["slug"]}.html">{l["city"]}</a>' for l in LOCATIONS)
@@ -418,8 +454,8 @@ if HOME.get("vendor_cards"):
            for i, x in enumerate(HOME["vendor_cards"][:3])]
 
 def home():
-    title = f"Industrial Scrap Buyer in Surat and {REGION} | Poonam Traders"
-    desc = "Poonam Traders buys industrial scrap from factories across Surat, Bharuch, Ankleshwar, Vapi, Valsad and Navsari. Ferrous, non ferrous, paper, plastic, e-waste. GST bill, weighbridge weight, bank payment."
+    title = "Industrial Scrap Buyer Surat, South Gujarat | Poonam Traders"
+    desc = "We buy industrial scrap from factories in Surat, Bharuch, Ankleshwar, Vapi, Valsad and Navsari. Metal, paper, plastic, e-waste. GST bill, bank payment."
     GR = sum(len(m["grades"]) for m in MATERIALS)
     stats = "".join(f'<div class="hst"><span class="hi">{IC[i]}</span><b>{a}</b><span>{b}</span></div>' for i, a, b in [("pin", f"{len(LOCATIONS)} cities", "across South Gujarat"), ("layers", f"{GR}+ grades", "bought and rated"), ("scale", "100%", "weighbridge weight"), ("cal", "7 days", "a week lifting")])
     gidc = HOME.get("estates", [])
@@ -434,7 +470,7 @@ def home():
     posts = "".join(post_card(b) for b in POSTS[:3])
     s = head("index.html", title, desc, ld(faq_ld(HOME_FAQ), {"@type": "WebSite", "@id": D + "/#site", "url": D + "/", "name": "Poonam Traders", "publisher": {"@id": BIZ_ID}}, {"@type": "ItemList", "name": "Main navigation", "itemListElement": [{"@type": "SiteNavigationElement", "position": i + 1, "name": n, "url": D + "/" + ("" if u == "index.html" else u)} for i, (n, u) in enumerate(QUICK)]})) + header("", "Home") + f'''
 <section class="hx">
-<div class="hx-bg">{img("hero", "Industrial scrap yard", "", 1800, 1100, eager=True)}</div>
+<div class="hx-bg">{img("hero", "Industrial scrap yard", "", 1800, 1100, eager=True, sizes="100vw")}</div>
 <div class="wrap hx-in">
 <span class="badge">{I["pin"]} {E(HOME["badge"])}</span>
 <h1>{E(HOME["h1_before"])} <em>{E(HOME["h1_highlight"])}</em> {E(HOME["h1_after"])}</h1>
@@ -503,12 +539,12 @@ def home():
     write("index.html", s); page("index.html", "1.0")
 
 def materials_hub():
-    title = "Industrial Scrap Materials We Buy | Ferrous, Non Ferrous, Paper, Plastic | Poonam Traders"
-    desc = f"Grades of industrial scrap Poonam Traders buys across {REGION}: HMS, MS turnings, copper, brass, aluminium, SS, OCC, HDPE, LDPE film, e-waste and plant dismantling."
+    title = "Scrap Materials We Buy in South Gujarat | Poonam Traders"
+    desc = f"Industrial scrap grades we buy across {REGION}: HMS, MS turnings, copper, brass, aluminium, SS, OCC, HDPE, LDPE film, e-waste and plant dismantling."
     items = {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{D}/{m['slug']}.html", "name": m["name"]} for i, m in enumerate(MATERIALS)]}
     s = head("materials.html", title, desc, ld(items, crumbs_ld([("Home", ""), ("Materials", "materials.html")]))) + header("", "Materials") + phero(
         [("Home", "index.html"), ("Materials", "")], "Scrap materials we buy", "Six categories, each bought by grade. Click a category to see the grades and what we need from you to quote.") + f'''
-<section class="sec"><div class="wrap"><div class="mgrid">{mat_cards()}</div></div></section>
+<section class="sec" aria-labelledby="mcats"><div class="wrap"><h2 id="mcats" class="sr">Scrap categories</h2><div class="mgrid">{mat_cards(above_fold=True)}</div></div></section>
 ''' + cta() + footer()
     write("materials.html", s); page("materials.html", "0.9")
 
@@ -516,8 +552,7 @@ def material_page(m):
     path = m["slug"] + ".html"
     if m["slug"] == "plant-dismantling" and not BIZ["dismantling"]:
         return
-    title = f"{m['name']} Buyer in Surat and {REGION} | Poonam Traders"
-    desc = f"{m['lead'][:120].rsplit(' ', 1)[0]}. Rates by grade, GST bill, weighbridge weight. Serving Surat, Bharuch, Ankleshwar, Vapi, Valsad, Navsari."
+    title, desc = MAT_META.get(m["slug"], (f"{m['name']} Buyer in Surat{B}", m["lead"][:150]))
     rows = "".join(f"<tr><th scope=\"row\">{a}</th><td>{b}</td></tr>" for a, b in m["grades"])
     posts = "".join(f'<li><a href="blog/{b["slug"]}.html">{b["title"]}</a></li>' for b in POSTS[:3])
     others = "".join(f'<li><a href="{x["slug"]}.html">{x["name"]}</a></li>' for x in MATERIALS if x is not m)
@@ -569,7 +604,7 @@ def brand_page():
 
 <h2 id="logo">Logo</h2>
 <div class="blg">
-<figure class="bcard bdk"><div class="bpv"><img src="{B}poonam-traders-logo-dark-bg.svg" alt="Poonam Traders logo for dark backgrounds" width="520" height="104" loading="lazy"></div><figcaption><b>For dark backgrounds</b><span>{dl("poonam-traders-logo-dark-bg.svg", "SVG")}{dl("poonam-traders-logo-dark-bg.png", "PNG")}</span></figcaption></figure>
+<figure class="bcard bdk"><div class="bpv"><img src="{B}poonam-traders-logo-dark-bg.svg" alt="Poonam Traders logo for dark backgrounds" width="520" height="104"></div><figcaption><b>For dark backgrounds</b><span>{dl("poonam-traders-logo-dark-bg.svg", "SVG")}{dl("poonam-traders-logo-dark-bg.png", "PNG")}</span></figcaption></figure>
 <figure class="bcard"><div class="bpv"><img src="{B}poonam-traders-logo-light-bg.svg" alt="Poonam Traders logo for light backgrounds" width="520" height="104" loading="lazy"></div><figcaption><b>For light backgrounds</b><span>{dl("poonam-traders-logo-light-bg.svg", "SVG")}{dl("poonam-traders-logo-light-bg.png", "PNG")}</span></figcaption></figure>
 </div>
 
@@ -613,7 +648,7 @@ if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){{}});
     write("brand.html", s); page("brand.html", "0.3")
 
 def industries_page():
-    title = f"Industries We Buy Scrap From | Textile, Chemical, Engineering | Poonam Traders"
+    title = "Industries We Buy Scrap From in Gujarat | Poonam Traders"
     desc = f"Scrap purchase for textile, chemical, pharma, engineering, warehouse, diamond, construction, IT and packaging units across {REGION}."
     cards = "".join(f'<div class="ind"><h2 class="h3">{a}</h2><p>{b}</p></div>' for a, b in INDUSTRIES)
     s = head("industries.html", title, desc, ld(crumbs_ld([("Home", ""), ("Industries", "industries.html")]))) + header("", "Industries") + phero(
@@ -636,8 +671,8 @@ def areas_hub():
 def location_page(l):
     path = f"industrial-scrap-buyer-{l['slug']}.html"
     c = l["city"]
-    title = f"Industrial Scrap Buyer in {c} | {', '.join(l['areas'][:2])} | Poonam Traders"
-    desc = f"Sell factory scrap in {c}: {', '.join(l['areas'][:3])}. Ferrous, non ferrous, paper, plastic and e-waste. GST bill, weighbridge weight, bank payment."
+    title = fit([f"Industrial Scrap Buyer in {c}, {l['areas'][0]}{B}", f"Industrial Scrap Buyer in {c}{B}", f"Scrap Buyer in {c}{B}"], 60)
+    desc = fit([f"Sell factory scrap in {c}: {', '.join(l['areas'][:n])}. Metal, paper, plastic and e-waste. GST bill, weighbridge weight, bank payment." for n in (3, 2, 1)], 155)
     faqs = [(f"Do you lift scrap from {l['areas'][0]}?", f"Yes. We lift from {l['areas'][0]} and nearby estates including {', '.join(l['areas'][1:4])}. {l['note']}"),
             (f"How fast can you visit a plant in {c}?", "Share photos on WhatsApp for a first rate. For larger lots we fix a site visit within a few working days, often sooner."),
             ("Who pays for transport and loading?", "We arrange lorries and loading labour. Transport is built into our rate, so there is nothing extra to pay.")]
@@ -682,8 +717,8 @@ def market_strip():
             f'<div class="mk-row">{cells}</div><p class="mk-n">{E(MARKET.get("note", ""))}</p></div>')
 
 def rates_page():
-    title = f"Scrap Rates Today in Surat and {REGION} | Industrial Scrap Price per kg | Poonam Traders"
-    desc = f"Indicative industrial scrap rates per kg in Surat, Bharuch, Ankleshwar, Vapi: HMS, CRC, copper, brass, aluminium, SS 304, OCC, HDPE, batteries. Updated {RATES_UPDATED}."
+    title = "Scrap Rates Today in Surat, Price per kg | Poonam Traders"
+    desc = fit([f"Indicative scrap rates per kg in Surat and {REGION}: HMS, copper, brass, aluminium, SS 304, OCC, HDPE, batteries. Updated {RATES_UPDATED}.", f"Indicative scrap rates per kg in Surat: HMS, copper, brass, aluminium, SS, OCC, HDPE, batteries. Updated {RATES_UPDATED}."], 155)
     cats = []
     for r in RATES:
         if r[0] not in cats: cats.append(r[0])
@@ -713,11 +748,11 @@ def rates_page():
     write("scrap-rates.html", s); page("scrap-rates.html", "0.9")
 
 def post_card(b, root="", big=False):
-    return (f'<a class="pcard{" big" if big else ""}" href="{root}blog/{b["slug"]}.html" data-type="{b["cat"]}"><div class="pc-img">{img(b["img"], b["title"], root, 800, 500)}</div>'
+    return (f'<a class="pcard{" big" if big else ""}" href="{root}blog/{b["slug"]}.html" data-type="{b["cat"]}"><div class="pc-img">{img(b["img"], b["title"], root, 800, 500, lazy=not big, sizes="(min-width: 1000px) 600px, 100vw")}</div>'
             f'<div class="pc-b"><span class="pc-m"><b>{b["cat"]}</b> · {fdate(b["date"])} · {b["read"]} min read</span><h3>{b["title"]}</h3><p>{b["desc"]}</p><span class="more">Read article {I["arrow"]}</span></div></a>')
 
 def blog_hub():
-    title = "Scrap Industry Blog | Grades, Compliance and Guides | Poonam Traders"
+    title = "Scrap Industry Blog: Grades, GST and Guides | Poonam Traders"
     desc = "Guides for plant, stores and accounts teams on selling industrial scrap: grades, GST and TDS on scrap, dismantling and best practices."
     cats = []
     for b in POSTS:
@@ -727,7 +762,8 @@ def blog_hub():
             "blogPost": [{"@type": "BlogPosting", "headline": b["title"], "url": f"{D}/blog/{b['slug']}.html", "datePublished": b["date"]} for b in POSTS]}
     s = head("blog.html", title, desc, ld(blog, crumbs_ld([("Home", ""), ("Blog", "blog.html")]))) + header("", "Blog") + phero(
         [("Home", "index.html"), ("Blog", "")], "Blog and resources", "Practical guides for plant, stores and accounts teams on selling scrap the right way.") + f'''
-<section class="sec"><div class="wrap">
+<section class="sec" aria-labelledby="latest"><div class="wrap">
+<h2 id="latest" class="sr">Latest articles</h2>
 {post_card(POSTS[0], "", True)}
 <div class="filters bf" role="group" aria-label="Filter articles">{btns}</div>
 <div class="pgrid" id="pgrid">{"".join(post_card(b) for b in POSTS)}</div>
@@ -743,7 +779,7 @@ def blog_post(b):
            "author": {"@type": "Organization", "@id": BIZ_ID, "name": "Poonam Traders"}, "publisher": {"@id": BIZ_ID},
            "mainEntityOfPage": f"{D}/{path}", "image": abs_img(b["img"]), "articleSection": b["cat"]}
     mats = "".join(f'<li><a href="{R}{m["slug"]}.html">{m["name"]}</a></li>' for m in MATERIALS)
-    s = head(path, b["title"] + " | Poonam Traders", b["desc"], ld(art, crumbs_ld([("Home", ""), ("Blog", "blog.html"), (b["title"], path)])), R, abs_img(b["img"]), "article") + header(R, "Blog") + f'''
+    s = head(path, fit([b["title"] + B, b["title"]], 60), b["desc"], ld(art, crumbs_ld([("Home", ""), ("Blog", "blog.html"), (b["title"], path)])), R, abs_img(b["img"]), "article") + header(R, "Blog") + f'''
 <section class="phero"><div class="wrap narrowh">{crumbs([("Home", "index.html"), ("Blog", "blog.html"), (b["cat"], "")], R)}
 <span class="pc-m"><b>{b["cat"]}</b> · {fdate(b["date"])} · {b["read"]} min read</span><h1>{b["title"]}</h1><p class="lead">{b["desc"]}</p></div></section>
 <section class="sec"><div class="wrap two">
@@ -761,8 +797,8 @@ def blog_post(b):
     write(path, s); page(path, "0.6")
 
 def who_page():
-    title = "Who We Are | Poonam Traders, Industrial Scrap Buyers in Surat"
-    desc = f"Poonam Traders is a family run industrial scrap trading business in Udhna, Surat, serving factories across {REGION}. Our story, mission, values and leadership."
+    title = "Who We Are | Poonam Traders, Scrap Buyers in Surat"
+    desc = f"Poonam Traders is a family run industrial scrap business in Udhna, Surat, serving factories across {REGION}. Our story, values and leadership."
     since = BIZ["since"]
     stats = [(str(len(LOCATIONS)), "Cities and GIDC belts served"), (str(len(MATERIALS)), "Scrap categories bought"), (f"{GRADE_COUNT}+", "Grades rated separately"), ("7", "Days a week")]
     if since: stats.insert(0, (since, "In the scrap trade since"))
@@ -836,7 +872,7 @@ def who_page():
     write("who-we-are.html", s); page("who-we-are.html", "0.7")
 
 def contact_page():
-    title = "Contact Poonam Traders | Sell Industrial Scrap in Surat and South Gujarat"
+    title = "Contact Poonam Traders | Sell Industrial Scrap in Surat"
     desc = f"Call {PH} or send a bulk scrap quote request. Poonam Traders, Ramshyam Building, Road No. 10, Udhna, Surat 394210."
     s = head("contact.html", title, desc, ld({"@type": "ContactPage", "url": D + "/contact.html", "about": {"@id": BIZ_ID}}, crumbs_ld([("Home", ""), ("Contact", "contact.html")]))) + header("", "Contact") + phero(
         [("Home", "index.html"), ("Contact", "")], "Get a quote for your scrap", "Fill the form and it opens a WhatsApp chat with the details filled in. Or call us directly.") + f'''
@@ -861,6 +897,7 @@ def extras():
 if __name__ == "__main__":
     if os.path.exists(OUT): shutil.rmtree(OUT)
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
+    open(os.path.join(OUT, "assets", "style.css"), "w", encoding="utf-8").write(CSS_MIN)
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     for f in ("favicon.ico", "site.webmanifest"):
         if os.path.exists(os.path.join(ROOT, f)): shutil.copy(os.path.join(ROOT, f), os.path.join(OUT, f))
