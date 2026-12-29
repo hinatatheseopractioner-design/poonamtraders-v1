@@ -62,3 +62,13 @@ pip install -r build/requirements.txt
 python build/build.py
 ```
 Output goes to `_site/`.
+
+## Advanced CMS: page builder, schema builder, menus
+
+All of this is in Pages CMS (app.pagescms.org). Every save rebuilds the site in about a minute.
+
+**Custom pages (page builder).** Create a page, give it a title and a URL (for example `scrap-buyer-hazira` becomes `/scrap-buyer-hazira/`), then add sections with the + button and drag them into order. Section types: Text, Image and text, Cards, Numbered steps, FAQ, Materials we buy, Service areas map, Quote form, Green call to action band, Custom HTML. Each page gets one H1 (the title), breadcrumbs, breadcrumb schema, a sitemap entry and FAQ schema when it has an FAQ section. Tick Draft to keep a page offline. A URL that the site already uses is skipped with a warning in the build log.
+
+**Schema builder.** Every page type (Page SEO and schema, materials, city pages, blog posts, custom pages) has a "Schema builder" field. Pick a type and fill the form: FAQ, How to, Service, Article, Video, Page type, or Custom JSON-LD for anything else. It is added on top of the automatic schema. An FAQ block is skipped on pages that already show an FAQ section, so Google never sees two FAQ blocks. Incomplete blocks are skipped with a warning instead of breaking the site.
+
+**Menu and footer.** Edit the header menu (items with columns become dropdowns), the header button, the footer text, the footer columns and the copyright line. A link row can also be an automatic list: cities, materials, latest posts or custom pages, which update by themselves.
