@@ -799,24 +799,27 @@ def industry_page(ind):
            "provider": {"@id": BIZ_ID}, "audience": {"@type": "BusinessAudience", "name": f"{name} units"},
            "areaServed": [{"@type": "City", "name": l["city"]} for l in LOCATIONS], "description": intro}
     notes = f'<div class="ind-note"><b>Good to know.</b> {E(_t(ind.get("notes")))}</div>' if _t(ind.get("notes")) else ""
-    s = head(path, title, desc, ld(svc, crumbs_ld([("Home", ""), ("Industries", "industries.html"), (name, path)]), *([faq_ld(faqs)] if faqs else []))) + header("", "Industries") + phero(
-        [("Home", "index.html"), ("Industries", "industries.html"), (name, "")], f"Scrap buyer for {name.lower()} units", E(intro), "", None,
+    first = next((x.get("material") for x in ind.get("scrap") or [] if x.get("material") in mats), "ferrous-scrap")
+    photo = mats[first]["img"] if first in mats else "yard"
+    s = head(path, title, desc, ld(svc, crumbs_ld([("Home", ""), ("Industries", "industries.html"), (name, path)]), *([faq_ld(faqs)] if faqs else [])), og_img=abs_img(photo)) + header("", "Industries") + phero(
+        [("Home", "index.html"), ("Industries", "industries.html"), (name, "")], f"Scrap buyer for {name.lower()} units", E(intro), "", photo,
         f'<div class="h-b"><a class="btn red" href="#quote">Get a quote</a><a class="btn ghost" href="tel:{TEL}">{I["phone"]} {PH}</a></div>') + f'''
-<section class="sec"><div class="wrap narrow">
-<h2>Scrap we buy from {E(name.lower())} units</h2>
+<section class="sec"><div class="wrap ind-main">
+<div><h2>Scrap we buy from {E(name.lower())} units</h2>
 <div class="tbl"><table class="gtab ind-tab"><thead><tr><th scope="col">Scrap</th><th scope="col">What it usually is</th><th scope="col">Category</th></tr></thead><tbody>{rows}</tbody></table></div>
-{notes}
-</div></section>
-<section class="sec soft"><div class="wrap narrow">
-<h2>Where we lift</h2>
-<p>We lift from {E(name.lower())} units across {REGION}, including:</p>
+{notes}</div>
+<aside class="ind-side"><h2 class="h3">Where we lift</h2>
+<p>{E(name)} units across {REGION}, including:</p>
 <ul class="chips2">{clusters}</ul>
-<p><a class="lnk" href="service-areas.html">See all service areas {I["arrow"]}</a></p>
+<a class="lnk" href="service-areas.html">All service areas {I["arrow"]}</a>
+<hr><h2 class="h3">Every lifting includes</h2>
+<ul class="ticks"><li>{I["check"]} Rate by grade, agreed before lifting</li><li>{I["check"]} Weighbridge slip for every lorry</li><li>{I["check"]} GST invoice and bank payment</li></ul>
+<a class="btn red" href="#quote">Get a quote {I["arrow"]}</a></aside>
 </div></section>
-<section class="sec"><div class="wrap"><div class="shead"><div><span class="eyebrow">Process</span><h2>How a lifting works</h2></div></div><ol class="steps">{steps()}</ol></div></section>
-{"<section class='sec soft'><div class='wrap narrow'>" + faq_block(faqs) + "</div></section>" if faqs else ""}
-<section class="sec"><div class="wrap narrow"><h2>Other industries we work with</h2><ul class="mlist">{others}</ul></div></section>
+<section class="sec soft"><div class="wrap"><div class="shead"><div><span class="eyebrow">Process</span><h2>How a lifting works</h2></div></div><ol class="steps">{steps()}</ol></div></section>
+{"<section class='sec'><div class='wrap narrow'>" + faq_block(faqs) + "</div></section>" if faqs else ""}
 <section class="sec soft" id="quote"><div class="wrap narrow">{quote_form(title=f"Request a quote for your {name.lower()} unit")}</div></section>
+<section class="sec"><div class="wrap"><h2 class="h3">Other industries we work with</h2><ul class="ind-links">{others}</ul></div></section>
 ''' + cta() + footer()
     write(path, s); page(path, "0.7")
 
